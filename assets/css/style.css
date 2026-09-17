@@ -26,10 +26,7 @@
 
 html {
   font-size: 16px;
-  /* Wheel smoothing is handled in JS (see smoothScroll); anchor jumps use
-     scrollIntoView({behavior:'smooth'}). Keeping CSS smooth here would
-     fight the per-frame JS scroll, so it stays 'auto'. */
-  scroll-behavior: auto;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -64,22 +61,23 @@ body::before {
   z-index: 997;
 }
 
-/* Cursor glow that follows the mouse — very subtle orange tint */
-body::after {
-  content: '';
+/* Cursor glow that follows the mouse — a fixed element moved via transform
+   (compositor-only, no per-move repaint). Positioned by JS translate3d. */
+.cursor-glow {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 900px;
+  height: 900px;
+  margin: -450px 0 0 -450px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.06) 0%, transparent 60%);
   pointer-events: none;
   z-index: 998;
-  background: radial-gradient(
-    480px circle at var(--cx, 50%) var(--cy, 50%),
-    rgba(249, 115, 22, 0.055),
-    transparent 55%
-  );
   opacity: 0;
-  transition: opacity 0.6s;
+  transition: opacity 0.5s;
+  will-change: transform;
 }
-body.cursor-active::after { opacity: 1; }
 
 /* Custom orange scrollbar */
 ::-webkit-scrollbar { width: 9px; }
@@ -228,7 +226,8 @@ html {
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
-  filter: blur(90px);
+  filter: blur(70px);
+  will-change: transform;
 }
 
 .glow-orb--1 {
@@ -2290,7 +2289,7 @@ body.page-exit {
   .hero-actions { flex-direction: column; align-items: center; width: 100%; }
   .btn-primary, .btn-outline { width: 100%; justify-content: center; }
 
-  body::after { display: none; }
+  .cursor-glow { display: none; }
 
   /* ── About: photo on top, text below ── */
   .about-photo-col { order: -1; }

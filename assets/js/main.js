@@ -11,22 +11,26 @@
 })();
 
 
-// ── Cursor glow (body::after tracks the mouse) ─────────
-let _glowRaf = false, _glowX = 0, _glowY = 0;
-document.addEventListener('mousemove', e => {
-  _glowX = e.clientX; _glowY = e.clientY;
-  if (_glowRaf) return;
-  _glowRaf = true;
-  requestAnimationFrame(() => {
-    document.documentElement.style.setProperty('--cx', `${_glowX}px`);
-    document.documentElement.style.setProperty('--cy', `${_glowY}px`);
-    document.body.classList.add('cursor-active');
-    _glowRaf = false;
-  });
-});
-document.addEventListener('mouseleave', () => {
-  document.body.classList.remove('cursor-active');
-});
+// ── Cursor glow — a fixed element moved via transform (compositor-only,
+//    no per-move repaint). Skipped on touch devices. ──
+(function cursorGlow() {
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+  const el = document.createElement('div');
+  el.className = 'cursor-glow';
+  document.body.appendChild(el);
+  let raf = false, x = 0, y = 0, shown = false;
+  document.addEventListener('mousemove', e => {
+    x = e.clientX; y = e.clientY;
+    if (raf) return;
+    raf = true;
+    requestAnimationFrame(() => {
+      el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      if (!shown) { el.style.opacity = '1'; shown = true; }
+      raf = false;
+    });
+  }, { passive: true });
+  document.addEventListener('mouseleave', () => { el.style.opacity = '0'; shown = false; });
+})();
 
 
 // ── Live BRT clock ─────────────────────────────────────
@@ -60,15 +64,16 @@ function updateHero() {
   const progress = Math.max(0, Math.min(1, scrollY / vph));
 
   if (progress === 0) {
-    heroEl.style.filter    = '';
     heroEl.style.transform = '';
     heroEl.style.opacity   = '';
   } else if (isTouch) {
     heroEl.style.opacity   = `${1 - progress * 0.75}`;
   } else {
-    heroEl.style.filter    = `blur(${progress * 22}px)`;
-    heroEl.style.transform = `scale(${1 - progress * 0.055})`;
-    heroEl.style.opacity   = `${1 - progress * 0.45}`;
+    // Scale + opacity only — both are compositor-cheap. A per-frame blur()
+    // on this full-viewport fixed layer was re-rasterizing the whole screen
+    // on every scroll frame and was the main scroll-jank source.
+    heroEl.style.transform = `scale(${1 - progress * 0.06})`;
+    heroEl.style.opacity   = `${1 - progress * 0.6}`;
   }
 }
 
@@ -152,17 +157,23 @@ if (backLink) {
   let stopped = false; // set permanently once a user opens a video
   const SPEED = 0.18;  // px per frame — slow, cinematic drift
 
-  function halfWidth() {
-    return strip.scrollWidth / 2;
-  }
+  // Cache the half-width — reading strip.scrollWidth every frame forced a
+  // synchronous layout on every tick (a major scroll-jank source).
+  let _halfW = strip.scrollWidth / 2;
+  function measure() { _halfW = strip.scrollWidth / 2; }
+  function halfWidth() { return _halfW; }
+  window.addEventListener('resize', measure, { passive: true });
+  // Reel thumbnails change scrollWidth as they load in — remeasure then.
+  strip.querySelectorAll('img').forEach(img => {
+    if (!img.complete) img.addEventListener('load', measure, { once: true });
+  });
 
   let _reelRafId = null, _reelVisible = false;
   function tick() {
     if (!_reelVisible) { _reelRafId = null; return; }
     if (!paused && !stopped) {
       pos += SPEED;
-      const hw = halfWidth();
-      if (pos >= hw) pos -= hw;
+      if (pos >= _halfW) pos -= _halfW;
       strip.style.transform = `translateX(-${pos}px)`;
     }
     _reelRafId = requestAnimationFrame(tick);
@@ -870,10 +881,13 @@ if (backLink) {
     });
   }
 
-  // Shorts: eager init. Carousel slides: lazy (on first click).
+  // Players are created lazily on first click (see click-zone handler) so a
+  // work page with 8-10 shorts doesn't spawn 8-10 YouTube iframes on load.
+  // The API is still preloaded so the first click plays instantly; here we
+  // only create players for shorts the user clicked before the API was ready.
   function initAll() {
     items.forEach(function (item) {
-      if (item.classList.contains('shorts-item')) createPlayer(item);
+      if (item._pendingPlay) createPlayer(item);
     });
   }
 
@@ -948,50 +962,3 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 });
-
-
-// ── Momentum smooth scroll (desktop wheel) ─────────────
-// Lightweight lerp-based smoothing for a premium, inertial feel.
-// Disabled on touch devices (already smooth) and for reduced-motion users.
-(function smoothScroll() {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const coarse = window.matchMedia('(pointer: coarse)').matches;
-  if (reduce || coarse) return;
-
-  let target  = window.scrollY;
-  let current = window.scrollY;
-  let rafId   = null;
-  const EASE  = 0.11;
-
-  function maxScroll() {
-    return document.documentElement.scrollHeight - window.innerHeight;
-  }
-  function clamp(v) { return Math.max(0, Math.min(v, maxScroll())); }
-
-  function animate() {
-    current += (target - current) * EASE;
-    if (Math.abs(target - current) < 0.5) {
-      current = target;
-      window.scrollTo(0, current);
-      rafId = null;
-      return;
-    }
-    window.scrollTo(0, current);
-    rafId = requestAnimationFrame(animate);
-  }
-
-  window.addEventListener('wheel', e => {
-    // Don't hijack while a modal is open (body scroll is locked)
-    if (document.body.style.overflow === 'hidden') return;
-    if (e.ctrlKey) return; // pinch-zoom gesture
-    e.preventDefault();
-    const mult = e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? window.innerHeight : 1);
-    target = clamp(target + e.deltaY * mult);
-    if (rafId === null) { current = window.scrollY; rafId = requestAnimationFrame(animate); }
-  }, { passive: false });
-
-  // Resync when the user scrolls by other means (keyboard, scrollbar, anchor)
-  window.addEventListener('scroll', () => {
-    if (rafId === null) { target = window.scrollY; current = window.scrollY; }
-  }, { passive: true });
-})();
