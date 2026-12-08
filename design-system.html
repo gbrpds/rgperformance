@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Gabriel Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style id="brand-kit">
+/* ═══════════════════════════════════════════════════════════
+   GABRIEL© BRAND KIT · v1.0
+   Copie este bloco inteiro para outro projeto.
+   Requer a fonte Space Grotesk 300–700 (Google Fonts).
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Tokens ─────────────────────────────────────────────── */
+:root {
+  /* Neutros */
+  --bg: #080808;
+  --surface: #111111;
+  --surface-2: #0f0f0f;
+  --surface-3: #0d0d0d;
+  --surface-4: #0a0a0a;
+  --text: #f0f0f0;
+  --muted-lg: #8a8a8a;
+  --muted: #505050;
+  /* Linhas */
+  --border: rgba(255, 255, 255, 0.07);
+  --border-m: rgba(255, 255, 255, 0.14);
+  --border-h: rgba(255, 255, 255, 0.3);
+  /* Laranja — sinal */
+  --accent: #f97316;
+  --accent-hi: #fb8836;
+  --accent-deep: #c2560c;
+  --accent-glow: rgba(249, 115, 22, 0.06);
+  --accent-tint: rgba(249, 115, 22, 0.08);
+  --accent-wash: rgba(249, 115, 22, 0.18);
+  --accent-line: rgba(249, 115, 22, 0.22);
+  --accent-ring: rgba(249, 115, 22, 0.4);
+  /* Vidro */
+  --glass: rgba(8, 8, 8, 0.72);
+  --glass-strong: rgba(8, 8, 8, 0.9);
+  /* Tipografia */
+  --font: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --fs-display: clamp(52px, 8vw, 112px);
+  --fs-hero-2: clamp(48px, 7vw, 88px);
+  --fs-h1: clamp(36px, 5vw, 66px);
+  --fs-h2: clamp(28px, 3.2vw, 44px);
+  --fs-h3: 22px;
+  --fs-lead: 18px;
+  --fs-body: 16px;
+  --fs-sm: 14px;
+  --fs-ui: 13px;
+  --fs-xs: 12px;
+  --fs-label: 11px;
+  --fs-micro: 10px;
+  --tr-display: -0.045em;
+  --tr-title: -0.03em;
+  --tr-snug: -0.01em;
+  --tr-label: 0.08em;
+  --tr-wide: 0.1em;
+  /* Espaço */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px;
+  --s-7: 28px; --s-8: 40px; --s-9: 48px; --s-10: 64px; --s-section: 108px;
+  /* Layout */
+  --nav-h: 64px;
+  --max-w: 1120px;
+  --max-w-wide: 1440px;
+  /* Forma e movimento */
+  --radius: 0;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 0.2s;
+  --t: 0.3s;
+  --t-lift: 0.45s;
+  --t-reveal: 0.9s;
+}
+
+/* ── Base ───────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: var(--surface-3); }
+::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, var(--accent), var(--accent-deep)); border-radius: 8px; border: 2px solid var(--surface-3); }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(to bottom, var(--accent-hi), var(--accent)); }
+html { scrollbar-width: thin; scrollbar-color: var(--accent) var(--surface-3); }
+
+/* ── Texturas e luz ─────────────────────────────────────── */
+.noise { position: absolute; inset: 0; opacity: 0.042; pointer-events: none; background-size: 200px 200px; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.grid-bg { background-image: linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px); background-size: 32px 32px; }
+.glow-orb { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(70px); background: radial-gradient(circle, rgba(249,115,22,0.18) 0%, transparent 70%); }
+.glow-orb--drift { animation: glowDrift 20s ease-in-out infinite; }
+.cursor-glow { position: fixed; top: 0; left: 0; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%; background: radial-gradient(circle, rgba(249,115,22,0.06) 0%, transparent 60%); pointer-events: none; z-index: 998; will-change: transform; }
+.vignette-top, .vignette-bottom { position: fixed; left: 0; right: 0; height: 110px; pointer-events: none; z-index: 997; }
+.vignette-top { top: 0; background: linear-gradient(to bottom, var(--bg), transparent); }
+.vignette-bottom { bottom: 0; background: linear-gradient(to top, var(--bg), transparent); }
+
+/* ── Navegação ──────────────────────────────────────────── */
+.navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: var(--nav-h); border-bottom: 1px solid transparent; transition: background 0.5s var(--ease), border-color 0.5s; }
+.navbar.scrolled { background: var(--glass-strong); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-color: var(--border); }
+.nav-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--s-8); height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s-6); }
+.nav-logo { font-size: var(--fs-sm); font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: -0.02em; justify-self: start; transition: opacity var(--t); }
+.nav-logo:hover { opacity: 0.45; }
+.nav-links { display: flex; align-items: center; gap: 14px; list-style: none; }
+.nav-link { position: relative; font-size: var(--fs-label); font-weight: 600; color: var(--muted-lg); text-decoration: none; text-transform: uppercase; letter-spacing: var(--tr-label); white-space: nowrap; transition: color var(--t); }
+.nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1px; background: var(--text); transition: width 0.35s var(--ease); }
+.nav-link:hover { color: var(--text); }
+.nav-link:hover::after { width: 100%; }
+.nav-sep { color: var(--muted); font-size: var(--fs-sm); user-select: none; }
+.nav-clock { font-size: var(--fs-label); font-weight: 600; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; justify-self: end; font-variant-numeric: tabular-nums; }
+
+/* ── Botões ─────────────────────────────────────────────── */
+.btn-primary, .btn-outline, .nav-cta, .btn-accent, .btn-back { font-family: inherit; cursor: pointer; text-decoration: none; border-radius: var(--radius); }
+.btn-primary { display: inline-flex; align-items: center; padding: 13px 28px; background: var(--text); color: var(--bg); border: none; font-size: var(--fs-ui); font-weight: 600; letter-spacing: var(--tr-snug); transition: opacity var(--t), transform var(--t) var(--ease), box-shadow var(--t); }
+.btn-primary:hover { opacity: 0.88; transform: translateY(-3px); box-shadow: 0 12px 32px rgba(255,255,255,0.08); }
+.btn-outline { display: inline-flex; align-items: center; gap: var(--s-2); padding: 12px 24px; background: transparent; border: 1px solid var(--border-m); color: var(--muted-lg); font-size: var(--fs-ui); font-weight: 500; transition: border-color var(--t), color var(--t), transform var(--t) var(--ease); }
+.btn-outline:hover { border-color: var(--border-h); color: var(--text); transform: translateY(-3px); }
+.btn-outline svg { transition: transform var(--t) var(--ease); }
+.btn-outline:hover svg { transform: translateX(3px); }
+.btn-outline.is-expanded svg, .btn-outline.is-expanded:hover svg { transform: rotate(180deg); }
+.nav-cta { display: inline-flex; align-items: center; gap: var(--s-2); padding: 8px 16px; border: 1px solid var(--border-m); background: transparent; color: var(--muted-lg); font-size: var(--fs-xs); font-weight: 500; letter-spacing: var(--tr-snug); white-space: nowrap; transition: border-color var(--t), color var(--t); }
+.nav-cta:hover { border-color: var(--border-h); color: var(--text); }
+.btn-accent { display: inline-flex; align-items: center; padding: 5px 14px; background: var(--accent-tint); border: 1px solid rgba(249,115,22,0.28); color: var(--accent); font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--tr-label); text-transform: uppercase; transition: background var(--t), border-color var(--t); }
+.btn-accent:hover { background: rgba(249,115,22,0.16); border-color: rgba(249,115,22,0.5); }
+.btn-back { display: inline-flex; align-items: center; gap: var(--s-2); padding: 8px 16px; background: rgba(8,8,8,0.88); border: 1px solid var(--border-m); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--muted-lg); font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--tr-label); text-transform: uppercase; transition: color var(--t); }
+.btn-back:hover { color: var(--text); }
+.btn-back svg { transition: transform var(--t) var(--ease); }
+.btn-back:hover svg { transform: translateX(-3px); }
+.icon-btn { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; background: var(--glass); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--border-m); color: rgba(255,255,255,0.85); cursor: pointer; transition: background 0.25s, border-color 0.25s, color 0.25s; }
+.icon-btn:hover { background: var(--accent-wash); border-color: var(--accent-ring); color: var(--accent); }
+.icon-btn--lg { width: 40px; height: 40px; }
+
+/* ── Selo, eyebrow e tags ───────────────────────────────── */
+.hero-badge { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px 7px 11px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); font-size: 11.5px; font-weight: 500; color: var(--muted-lg); transition: border-color 0.4s, background 0.4s; }
+.hero-badge:hover { background: rgba(255,255,255,0.07); border-color: rgba(249,115,22,0.25); }
+.badge-pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; animation: pulseDot 2.4s ease-in-out infinite; }
+.eyebrow { font-size: var(--fs-label); font-weight: 600; color: var(--accent); letter-spacing: var(--tr-label); text-transform: uppercase; }
+.tag { display: inline-flex; padding: 5px 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); font-size: var(--fs-label); font-weight: 500; color: var(--muted-lg); }
+.tool-tag { display: inline-flex; padding: 6px 14px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); font-size: var(--fs-xs); font-weight: 500; color: var(--muted-lg); transition: border-color var(--t), color var(--t), background var(--t), transform var(--t) var(--ease); }
+.tool-tag:hover { border-color: rgba(249,115,22,0.3); color: var(--text); background: rgba(249,115,22,0.05); transform: translateY(-2px); }
+
+/* ── Tipografia de marca ────────────────────────────────── */
+.hero-h1 { font-size: var(--fs-display); font-weight: 700; line-height: 0.9; letter-spacing: var(--tr-display); color: var(--text); }
+.hero-role { font-size: 12.5px; font-weight: 500; color: var(--muted-lg); letter-spacing: 0.04em; text-transform: uppercase; }
+.page-title { font-size: var(--fs-h1); font-weight: 700; line-height: 1; letter-spacing: -0.04em; color: var(--text); }
+.section { position: relative; background: var(--bg); border-top: 1px solid var(--border); }
+.section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(to right, transparent, var(--border-m), transparent); pointer-events: none; }
+.section-header { display: flex; align-items: flex-end; gap: 18px; margin-bottom: 56px; padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+.section-num { font-size: var(--fs-micro); font-weight: 600; color: var(--muted); letter-spacing: var(--tr-wide); padding-bottom: 4px; }
+.section-title { font-size: var(--fs-h2); font-weight: 300; line-height: 1; letter-spacing: -0.035em; color: var(--text); }
+.body-lg { font-size: var(--fs-lead); line-height: 1.78; letter-spacing: var(--tr-snug); color: var(--muted-lg); }
+.body { font-size: var(--fs-body); line-height: 1.78; letter-spacing: var(--tr-snug); color: var(--muted-lg); }
+
+/* ── Card de projeto ────────────────────────────────────── */
+.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7); }
+.work-card { display: flex; flex-direction: column; gap: 14px; color: inherit; text-decoration: none; cursor: pointer; }
+.work-thumb { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--surface); border: 1px solid var(--border); transition: transform 0.5s var(--ease), border-color 0.4s, box-shadow 0.5s var(--ease); }
+.work-thumb::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px); background-size: 32px 32px; }
+.work-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.work-card:hover .work-thumb { transform: translateY(-8px); border-color: var(--accent-line); box-shadow: 0 24px 48px var(--accent-glow), 0 8px 16px rgba(0,0,0,0.4); }
+.work-thumb-overlay { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.25); opacity: 0; transition: opacity 0.35s; }
+.work-card:hover .work-thumb-overlay { opacity: 1; }
+.work-play-icon { width: 52px; height: 52px; padding-left: 3px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); color: var(--text); transition: transform 0.35s var(--ease), background var(--t); }
+.work-card:hover .work-play-icon { transform: scale(1.1); background: rgba(255,255,255,0.15); }
+.work-meta { display: flex; flex-direction: column; gap: 5px; }
+.work-title { font-size: var(--fs-sm); font-weight: 500; letter-spacing: var(--tr-snug); color: var(--text); }
+.work-role { font-size: var(--fs-label); line-height: 1.4; color: var(--muted-lg); }
+
+/* ── Lista de serviços ──────────────────────────────────── */
+.service-item { position: relative; display: flex; align-items: center; gap: 36px; padding: 26px 0; border-bottom: 1px solid var(--border); overflow: hidden; transition: padding-left 0.4s var(--ease), border-color 0.35s; }
+.service-item::before { content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 2px; background: var(--accent); transform: scaleY(0); transform-origin: bottom; transition: transform 0.4s var(--ease); }
+.service-item:hover { padding-left: 10px; border-color: rgba(249,115,22,0.18); }
+.service-item:hover::before { transform: scaleY(1); }
+.service-num { flex-shrink: 0; width: 22px; font-size: var(--fs-micro); font-weight: 600; color: var(--muted); letter-spacing: var(--tr-wide); transition: color var(--t); }
+.service-item:hover .service-num { color: var(--accent); }
+.service-body { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+.service-name { font-size: var(--fs-lead); font-weight: 500; letter-spacing: -0.025em; color: var(--text); }
+.service-desc { max-width: 480px; font-size: 13.5px; line-height: 1.65; color: var(--muted-lg); transition: color 0.35s; }
+.service-item:hover .service-desc { color: var(--text); }
+.service-arrow { flex-shrink: 0; color: var(--accent); opacity: 0; transform: translateX(-8px); transition: opacity 0.35s, transform 0.4s var(--ease); }
+.service-item:hover .service-arrow { opacity: 1; transform: translateX(0); }
+
+/* ── Card de informações (vidro) ────────────────────────── */
+.info-card { width: 300px; max-width: 100%; display: flex; flex-direction: column; gap: var(--s-4); padding: 22px 24px; background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+.info-card-title { font-size: var(--fs-label); font-weight: 600; color: var(--muted-lg); letter-spacing: var(--tr-wide); text-transform: uppercase; }
+.info-card-desc { font-size: 12.5px; line-height: 1.65; color: var(--muted-lg); }
+.pi-row { display: flex; flex-direction: column; gap: 4px; padding: 9px 0; border-top: 1px solid var(--border); }
+.pi-label { font-size: var(--fs-micro); font-weight: 600; color: var(--muted-lg); letter-spacing: var(--tr-label); text-transform: uppercase; }
+.pi-val { font-size: var(--fs-xs); font-weight: 500; color: var(--text); letter-spacing: var(--tr-snug); }
+
+/* ── Contato ────────────────────────────────────────────── */
+.contact-title { font-size: var(--fs-hero-2); font-weight: 300; line-height: 0.96; letter-spacing: var(--tr-display); color: var(--text); }
+.contact-em { font-style: italic; font-weight: 300; color: var(--accent); }
+.social-link { position: relative; display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--fs-sm); font-weight: 500; color: var(--muted-lg); text-decoration: none; transition: color var(--t); }
+.social-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1px; background: var(--accent); transition: width 0.35s var(--ease); }
+.social-link:hover { color: var(--text); }
+.social-link:hover::after { width: 100%; }
+
+/* ── Carrossel (rolagem nativa com snap) ────────────────── */
+.carousel { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface-4); border: 1px solid rgba(255,255,255,0.06); }
+.carousel-track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; position: relative; }
+.carousel .icon-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; }
+.carousel-btn--prev { left: 10px; }
+.carousel-btn--next { right: 10px; }
+.carousel-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; gap: 5px; }
+.carousel-dot { width: 5px; height: 5px; border: none; padding: 0; background: rgba(255,255,255,0.3); cursor: pointer; transition: background 0.25s, width 0.25s; }
+.carousel-dot.active { width: 14px; background: #fff; }
+.carousel-counter { position: absolute; top: 12px; right: 12px; z-index: 10; padding: 3px 8px; background: rgba(0,0,0,0.65); font-size: var(--fs-micro); font-weight: 600; color: rgba(255,255,255,0.7); letter-spacing: 0.05em; }
+
+/* ── Vídeo: capa, player e vitrine (9:16) ───────────────── */
+.shorts-item, .reel-item { position: relative; aspect-ratio: 9 / 16; overflow: hidden; background: var(--surface-4); border: 1px solid rgba(255,255,255,0.06); }
+.yt-big-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 50px; height: 50px; padding-left: 3px; border: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(249,115,22,0.88); color: var(--bg); cursor: pointer; z-index: 3; transition: background var(--t-fast), transform 0.25s; }
+.yt-big-play:hover { background: var(--accent); transform: translate(-50%, -50%) scale(1.1); }
+.yt-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 80px; z-index: 5; display: flex; align-items: flex-end; gap: var(--s-2); padding: 0 10px 10px; background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.82) 48%, rgba(0,0,0,0.95) 100%); }
+.yt-pp, .yt-mute, .yt-fs { flex-shrink: 0; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; padding: 0; background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer; transition: color var(--t-fast); }
+.yt-pp:hover, .yt-mute:hover, .yt-fs:hover { color: var(--accent); }
+.yt-pp .ic-pause, .yt-pp.playing .ic-play { display: none; }
+.yt-pp.playing .ic-pause { display: flex; }
+.yt-scrub { position: relative; flex: 1; height: 52px; cursor: pointer; user-select: none; }
+.yt-wave { position: absolute; top: 2px; left: 0; right: 0; bottom: 20px; display: flex; align-items: flex-end; gap: 2px; pointer-events: none; }
+.yt-wb { flex: 1; min-height: 3px; border-radius: 1.5px; background: rgba(255,255,255,0.07); transition: background 0.12s; }
+.yt-wb.on { background: rgba(249,115,22,0.38); }
+.yt-rail { position: absolute; left: 0; right: 0; bottom: 17px; height: 2px; background: rgba(255,255,255,0.1); pointer-events: none; }
+.yt-done { position: absolute; top: 0; bottom: 0; left: 0; width: 0; background: var(--accent); }
+.yt-head { position: absolute; top: 50%; left: 0; width: 2px; height: 26px; background: var(--accent); transform: translate(-50%, -50%); }
+.yt-cur { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); font-size: 9px; font-weight: 600; color: var(--accent); letter-spacing: 0.06em; white-space: nowrap; }
+.yt-t0, .yt-t1 { position: absolute; bottom: 0; font-size: 9px; font-weight: 500; line-height: 1; color: rgba(255,255,255,0.28); letter-spacing: 0.04em; pointer-events: none; }
+.yt-t0 { left: 0; }
+.yt-t1 { right: 0; }
+.reel-item { cursor: pointer; }
+.reel-item::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.1) 44%, transparent 68%); }
+.reel-media { position: absolute; inset: 0; filter: brightness(0.82) saturate(0.85); transition: transform 0.75s var(--ease), filter 0.45s; }
+.reel-item:hover .reel-media { transform: scale(1.06); filter: brightness(0.62) saturate(1.1); }
+.reel-item-overlay { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px 15px; opacity: 0; transition: opacity 0.32s; }
+.reel-item:hover .reel-item-overlay { opacity: 1; }
+.reel-item-tag { margin-bottom: 5px; font-size: 9px; font-weight: 600; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; }
+.reel-item-label { font-size: 12.5px; font-weight: 500; line-height: 1.25; color: rgba(255,255,255,0.9); letter-spacing: var(--tr-snug); }
+.reel-play { position: absolute; top: 50%; left: 50%; z-index: 3; width: 46px; height: 46px; border: 1px solid rgba(255,255,255,0.32); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.82); opacity: 0; transform: translate(-50%, -50%) scale(0.78); transition: opacity var(--t), transform 0.35s var(--ease); }
+.reel-item:hover .reel-play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+/* ── Faixa corrida (marquee) ────────────────────────────── */
+.marquee-bar { overflow: hidden; padding: 16px 0; border-top: 1px solid var(--border); -webkit-mask-image: linear-gradient(to right, transparent, #000 100px, #000 calc(100% - 100px), transparent); mask-image: linear-gradient(to right, transparent, #000 100px, #000 calc(100% - 100px), transparent); }
+.marquee-track { display: flex; align-items: center; gap: var(--s-7); width: max-content; animation: marquee 32s linear infinite; }
+.marquee-track span { font-size: var(--fs-micro); font-weight: 600; color: var(--muted-lg); letter-spacing: var(--tr-label); text-transform: uppercase; white-space: nowrap; }
+.marquee-track .m-sep { color: rgba(255,255,255,0.12); letter-spacing: 0; }
+
+/* ── Rodapé ─────────────────────────────────────────────── */
+.footer { position: relative; padding: var(--s-6) 0; background: var(--bg); border-top: 1px solid var(--border); }
+.footer-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--s-8); display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; justify-content: space-between; }
+.footer-name { font-size: var(--fs-ui); font-weight: 600; letter-spacing: -0.015em; color: var(--text); }
+.footer-copy { font-size: var(--fs-xs); color: var(--muted-lg); }
+
+/* ── Entrada ao rolar (adicione .revealed via IntersectionObserver) ── */
+[data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity var(--t-reveal) var(--ease), transform var(--t-reveal) var(--ease); }
+[data-reveal].revealed { opacity: 1; transform: none; }
+
+/* ── Animações ──────────────────────────────────────────── */
+@keyframes pulseDot { 0%, 100% { box-shadow: 0 0 0 0 rgba(249,115,22,0.55); } 50% { box-shadow: 0 0 0 5px rgba(249,115,22,0); } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes glowDrift { 0%, 100% { transform: translate(0, 0) scale(1); } 25% { transform: translate(28px, -36px) scale(1.06); } 55% { transform: translate(-18px, 22px) scale(0.96); } 80% { transform: translate(22px, 30px) scale(1.03); } }
+
+/* ── Responsivo ─────────────────────────────────────────── */
+@media (max-width: 960px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .nav-inner, .footer-inner { padding: 0 var(--s-6); } .work-grid { gap: 14px; } .section-header { margin-bottom: 40px; } }
+@media (pointer: coarse) { .glow-orb, .noise, .cursor-glow { display: none; } }
+@media (prefers-reduced-motion: reduce) { .marquee-track, .badge-pulse, .glow-orb--drift { animation: none; } [data-reveal] { transition: none; } }
+</style>
+
+<style>
+/* VOICE work — a brand reference people copy from, shown as the brand itself
+   IDEA the portfolio turned inside out: every part of the site laid on the table and labelled like a spec sheet
+   PICTURE the brand's own hero, live (noise, orange light, grid, display type), with its five core tokens pinned beneath
+   COLOUR ground #080808, ink #f0f0f0, signal orange #f97316 in one big flat field, greys #8a8a8a / #505050
+   TYPE Space Grotesk 300–700 for everything; ui-monospace only inside code
+   LAYOUT laptop: sticky brand navbar, full-bleed hero, then numbered sections in 1240px with 2–3 column grids; phone: one column, nav links scroll */
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 20px); }
+body { font-size: 16px; line-height: 1.55; overflow-x: clip; }
+body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 300; }
+.ds-gut { padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px)); }
+.ds-band { padding-block: clamp(64px, 8vw, 108px); }
+.ds-wrap { max-width: 1240px; margin: 0 auto; }
+.ds-intro { max-width: 64ch; margin: -28px 0 40px; font-size: 16px; line-height: 1.7; color: var(--muted-lg); }
+.ds-h { margin: 56px 0 18px; font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.025em; }
+.ds-h:first-child { margin-top: 0; }
+.ds-note { font-size: 13px; color: var(--muted-lg); }
+.ds-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+
+/* Barra superior */
+.ds-top.navbar { position: sticky; top: env(safe-area-inset-top, 0px); }
+.ds-top .nav-inner { max-width: 1240px; padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px)); grid-template-columns: auto minmax(0, 1fr) auto; }
+.ds-top .nav-links { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding-block: 6px; }
+.ds-top .nav-links::-webkit-scrollbar { display: none; }
+.ds-top .nav-links li:first-child { margin-left: auto; }
+.ds-top .nav-links li:last-child { margin-right: auto; }
+.ds-top-right { display: flex; align-items: center; gap: 20px; justify-self: end; }
+
+/* Hero */
+.ds-hero { position: relative; overflow: hidden; background: var(--bg); text-align: center; display: grid; grid-template-rows: 1fr auto; }
+.ds-hero-in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 24px; padding-block: clamp(72px, 10vw, 128px) 48px; }
+.ds-hero .hero-h1 { white-space: nowrap; }
+.ds-lead { max-width: 56ch; font-size: 17px; line-height: 1.65; color: var(--muted-lg); }
+.ds-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 8px; }
+.ds-pins { position: relative; z-index: 1; width: 100%; max-width: 1240px; margin: 8px auto 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--border); background: rgba(8,8,8,0.6); text-align: left; }
+.ds-pin { padding: 16px 18px; border-left: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+.ds-pin:first-child { border-left: none; }
+.ds-pin b { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.ds-pin span { font-size: 12px; color: var(--muted-lg); }
+.ds-pin i { display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border: 1px solid var(--border-m); }
+.ds-hero .marquee-bar { position: relative; z-index: 1; margin-top: 48px; margin-left: calc(-1 * max(5vw, 16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(5vw, 16px, env(safe-area-inset-right, 0px))); }
+
+/* Cores */
+.ds-accent { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); border: 1px solid var(--border); }
+.ds-accent-main { background: var(--accent); color: var(--bg); padding: clamp(24px, 4vw, 44px); min-height: 260px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; cursor: pointer; border: none; text-align: left; font-family: inherit; }
+.ds-accent-main strong { font-size: clamp(44px, 7vw, 96px); font-weight: 700; line-height: 0.9; letter-spacing: -0.045em; }
+.ds-accent-main p { max-width: 42ch; font-size: 15px; line-height: 1.55; font-weight: 500; }
+.ds-accent-side { display: grid; grid-template-rows: 1fr 1fr; }
+.ds-accent-side button { border: none; font-family: inherit; text-align: left; padding: 20px 24px; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
+.ds-accent-side b { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; }
+.ds-accent-side span { font-size: 12.5px; font-weight: 500; }
+.ds-sws { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.ds-sw { display: flex; flex-direction: column; text-align: left; background: var(--surface-4); border: 1px solid var(--border); color: var(--text); font-family: inherit; cursor: pointer; transition: border-color 0.3s, transform 0.3s var(--ease); }
+.ds-sw:hover { border-color: var(--accent-line); transform: translateY(-3px); }
+.ds-sw-chip { height: 92px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-end; padding: 10px 12px; font-size: 13px; font-weight: 600; }
+.ds-sw-info { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
+.ds-sw-info b { font-size: 14px; font-weight: 500; }
+.ds-sw-info .ds-mono { color: var(--muted-lg); }
+.ds-sw-info small { font-size: 12.5px; line-height: 1.45; color: var(--muted-lg); }
+.ds-cr { align-self: flex-start; margin-top: 6px; padding: 2px 7px; font-size: 11px; font-weight: 600; border: 1px solid var(--border-m); color: var(--muted-lg); }
+.ds-cr.ok { color: #7ee2a8; border-color: rgba(126,226,168,0.35); }
+.ds-cr.bad { color: var(--accent); border-color: var(--accent-line); }
+.ds-ladder { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); border: 1px solid var(--border); }
+.ds-step { border-left: 1px solid var(--border); background: none; color: var(--text); font-family: inherit; text-align: left; cursor: pointer; padding: 0; }
+.ds-step:first-child { border-left: none; }
+.ds-step-c { height: 72px; }
+.ds-step-t { padding: 10px 10px 12px; display: flex; flex-direction: column; gap: 3px; }
+.ds-step-t b { font-size: 13px; font-weight: 600; }
+.ds-step-t span { font-size: 11.5px; line-height: 1.35; color: var(--muted-lg); }
+
+/* Tipografia */
+.ds-family { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 40px; align-items: end; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+.ds-aa { font-size: clamp(110px, 16vw, 220px); font-weight: 700; line-height: 0.8; letter-spacing: -0.06em; }
+.ds-aa em { font-style: normal; color: var(--accent); }
+.ds-weights { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.ds-weights div { border-top: 1px solid var(--border-m); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.ds-weights b { font-size: 30px; letter-spacing: -0.03em; line-height: 1; }
+.ds-weights span { font-size: 12px; color: var(--muted-lg); }
+.ds-type-row { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: center; padding-block: 22px; border-bottom: 1px solid var(--border); }
+.ds-type-spec { display: flex; flex-direction: column; gap: 4px; }
+.ds-type-spec b { font-size: 14px; font-weight: 500; }
+.ds-type-spec .ds-mono { color: var(--accent); }
+.ds-type-spec span { font-size: 12.5px; color: var(--muted-lg); }
+.ds-rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.ds-rule { border: 1px solid var(--border); padding: 20px; display: flex; flex-direction: column; gap: 8px; background: var(--surface-4); }
+.ds-rule b { font-size: 15px; font-weight: 500; }
+.ds-rule p { font-size: 13.5px; line-height: 1.6; color: var(--muted-lg); }
+
+/* Espaço e layout */
+.ds-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.ds-space-row { display: grid; grid-template-columns: 96px 48px minmax(0, 1fr); gap: 14px; align-items: center; padding-block: 9px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.ds-space-row .ds-mono { color: var(--accent); }
+.ds-space-bar { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ds-space-bar i { flex-shrink: 0; height: 12px; background: var(--accent); }
+.ds-space-bar span { color: var(--muted-lg); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-cont { border: 1px dashed var(--border-m); padding: 14px; background: var(--surface-4); }
+.ds-cont-in { width: 77.8%; margin: 10px auto 0; border: 1px solid var(--accent-line); background: var(--accent-glow); padding: 14px; }
+.ds-cont-in .ds-cont-in { width: 100%; border-style: dashed; background: none; }
+.ds-cont p { font-size: 12.5px; color: var(--muted-lg); }
+.ds-cont p b { color: var(--text); font-weight: 500; }
+.ds-grid-demo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.ds-grid-demo i { aspect-ratio: 4 / 5; border: 1px solid var(--border); background: var(--surface) linear-gradient(160deg, rgba(249,115,22,0.12), transparent 60%); }
+.ds-ratios { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px; }
+.ds-ratio { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.ds-ratio i { display: block; height: 150px; border: 1px solid var(--border-m); background: var(--surface) linear-gradient(to top, rgba(249,115,22,0.16), transparent 70%); }
+.ds-ratio b { font-size: 14px; font-weight: 600; }
+.ds-ratio span { font-size: 12px; color: var(--muted-lg); }
+.ds-bp { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ds-bp th, .ds-bp td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.ds-bp th { font-size: 11px; font-weight: 600; color: var(--muted-lg); letter-spacing: 0.08em; text-transform: uppercase; }
+.ds-bp td:first-child { white-space: nowrap; color: var(--accent); }
+.ds-bp td { color: var(--muted-lg); }
+.ds-bp td b { color: var(--text); font-weight: 500; }
+.ds-scroll { overflow-x: auto; }
+
+/* Forma e superfície */
+.ds-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.ds-tile { display: flex; flex-direction: column; gap: 10px; }
+.ds-tile-v { position: relative; height: 150px; overflow: hidden; background: var(--surface-4); display: flex; align-items: center; justify-content: center; }
+.ds-tile b { font-size: 14px; font-weight: 500; }
+.ds-tile span { font-size: 12.5px; line-height: 1.45; color: var(--muted-lg); }
+.ds-sq { width: 64px; height: 64px; background: var(--surface); border: 1px solid var(--border-m); }
+.ds-glass-bg { position: absolute; inset: 0; background: radial-gradient(circle at 30% 35%, var(--accent) 0 18%, transparent 19%), radial-gradient(circle at 72% 70%, #8a8a8a 0 14%, transparent 15%), var(--surface); }
+.ds-glass { position: relative; width: 70%; padding: 14px; background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); font-size: 12px; color: var(--muted-lg); }
+.ds-follow { cursor: crosshair; }
+.ds-follow .cursor-glow { position: absolute; width: 360px; height: 360px; margin: -180px 0 0 -180px; background: radial-gradient(circle, rgba(249,115,22,0.22) 0%, transparent 60%); transform: translate3d(50%, 50%, 0); z-index: 0; }
+
+/* Movimento */
+.ds-motion { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 48px; align-items: start; }
+.ds-curve { border: 1px solid var(--border); background: var(--surface-4); padding: 18px; }
+.ds-curve svg { display: block; width: 100%; height: auto; }
+.ds-curve p { margin-top: 12px; font-size: 12.5px; color: var(--muted-lg); }
+.ds-dur { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; padding-block: 10px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.ds-dur .ds-mono { color: var(--accent); }
+.ds-dur i { display: block; height: 6px; background: var(--accent); margin-bottom: 6px; }
+.ds-dur span { color: var(--muted-lg); }
+.ds-rv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.ds-rv div { height: 96px; border: 1px solid var(--border); background: var(--surface) linear-gradient(160deg, rgba(249,115,22,0.14), transparent 60%); padding: 12px; font-size: 12px; color: var(--muted-lg); }
+
+/* Componentes */
+.ds-demos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.ds-demo { border: 1px solid var(--border); background: var(--surface-4); display: flex; flex-direction: column; min-width: 0; }
+.ds-demo--wide { grid-column: 1 / -1; }
+.ds-demo-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.ds-demo-head b { font-size: 15px; font-weight: 500; }
+.ds-demo-head span { font-size: 12.5px; color: var(--muted-lg); }
+.ds-pv { position: relative; flex: 1; padding: 32px 24px; background: var(--bg); display: flex; flex-wrap: wrap; gap: 16px; align-items: center; min-width: 0; }
+.ds-pv--col { flex-direction: column; align-items: stretch; }
+.ds-pv > * { min-width: 0; max-width: 100%; }
+.ds-pv--center { justify-content: center; }
+.ds-pv--grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.ds-pv--nav { padding: 0; min-height: 64px; overflow-x: auto; }
+.ds-pv--nav .navbar { position: relative; width: 100%; }
+.ds-pv--nav .nav-inner { padding: 0 24px; }
+.ds-pv--banner { min-height: 380px; justify-content: flex-end; background: radial-gradient(circle at 25% 30%, rgba(249,115,22,0.35), transparent 45%), linear-gradient(140deg, #2a1d16, #080808 70%); }
+.ds-code { border-top: 1px solid var(--border); }
+.ds-code summary { cursor: pointer; padding: 12px 20px; font-size: 12.5px; font-weight: 600; color: var(--muted-lg); letter-spacing: 0.04em; list-style: none; display: flex; justify-content: space-between; }
+.ds-code summary::-webkit-details-marker { display: none; }
+.ds-code summary::after { content: '+'; color: var(--accent); }
+.ds-code[open] summary::after { content: '−'; }
+.ds-code summary:hover { color: var(--text); }
+.ds-pre { position: relative; }
+.ds-pre pre { max-height: 380px; overflow: auto; margin: 0; padding: 16px 20px; background: #050505; border-top: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.6; color: #c8c8c8; tab-size: 2; }
+.ds-copy { position: absolute; top: 10px; right: 12px; z-index: 1; padding: 5px 10px; font-family: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--bg); border: 1px solid var(--accent-line); cursor: pointer; }
+.ds-copy:hover { background: var(--accent-tint); }
+.ds-thumb-1 { background: radial-gradient(circle at 70% 28%, rgba(249,115,22,0.45), transparent 38%), linear-gradient(170deg, #1d1d1d, #0b0b0b 75%); }
+.ds-thumb-2 { background: radial-gradient(circle at 35% 40%, #d9c3b5 0 9%, transparent 9.5%), radial-gradient(ellipse at 35% 78%, #3a2e28 0 26%, transparent 27%), linear-gradient(180deg, #e8e4df, #bdb6ae); }
+.ds-thumb-3 { background: linear-gradient(180deg, transparent 58%, rgba(8,8,8,0.7)), linear-gradient(90deg, #0d7a3e 0 33%, #f2f2f2 33% 66%, #c8102e 66%); }
+.ds-media { position: absolute; inset: 0; }
+.ds-v1 { background: radial-gradient(circle at 50% 34%, #e0b49a 0 12%, transparent 12.5%), radial-gradient(ellipse at 50% 82%, #1f2a44 0 34%, transparent 35%), linear-gradient(180deg, #3b3f4a, #15171c); }
+.ds-v2 { background: radial-gradient(ellipse at 50% 60%, #9aa3ad 0 30%, transparent 31%), linear-gradient(180deg, #2b3a4f 0 55%, #1a1a1a 55%); }
+.ds-v3 { background: radial-gradient(circle at 50% 30%, #c99c80 0 11%, transparent 11.5%), radial-gradient(ellipse at 50% 80%, #6b5a4e 0 35%, transparent 36%), linear-gradient(180deg, #ece7e1, #bfb7ae); }
+.ds-shorts { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); gap: 20px; justify-content: center; width: 100%; }
+.ds-shorts figure { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ds-shorts figcaption { font-size: 12.5px; color: var(--muted-lg); text-align: center; }
+.ds-car { width: min(100%, 320px); }
+.ds-slide { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 22px; font-size: 22px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+.ds-s1 { background: linear-gradient(160deg, #f97316, #c2560c); color: #080808; }
+.ds-s2 { background: #f0f0f0; color: #080808; }
+.ds-s3 { background: var(--surface) linear-gradient(160deg, rgba(249,115,22,0.25), transparent 60%); color: var(--text); }
+.ds-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 12px; }
+.ds-icon { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 10px 14px; background: var(--surface-4); border: 1px solid var(--border); color: var(--text); font-family: inherit; cursor: pointer; transition: border-color 0.3s, color 0.3s; }
+.ds-icon:hover { border-color: var(--accent-line); color: var(--accent); }
+.ds-icon svg { width: 22px; height: 22px; }
+.ds-icon span { font-size: 12px; color: var(--muted-lg); }
+.ds-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+.ds-steps li { list-style: none; border: 1px solid var(--border); background: var(--surface-4); padding: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; line-height: 1.6; color: var(--muted-lg); }
+.ds-steps li b { font-size: 15px; font-weight: 500; color: var(--text); }
+.ds-steps li code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--accent); overflow-wrap: anywhere; }
+.ds-audit { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ds-audit th, .ds-audit td { text-align: left; vertical-align: top; padding: 14px 12px; border-bottom: 1px solid var(--border); }
+.ds-audit th { font-size: 11px; font-weight: 600; color: var(--muted-lg); letter-spacing: 0.08em; text-transform: uppercase; }
+.ds-audit td { line-height: 1.55; color: var(--muted-lg); }
+.ds-audit td:first-child { color: var(--text); font-weight: 500; white-space: nowrap; }
+.ds-audit td b { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.ds-toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 3000; transform: translate(-50%, calc(100% + 40px)); opacity: 0; visibility: hidden; padding: 12px 18px; background: var(--text); color: var(--bg); font-size: 13px; font-weight: 600; transition: transform 0.35s var(--ease), opacity 0.35s, visibility 0.35s; pointer-events: none; }
+.ds-toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+.ds-foot .footer-inner { max-width: 1240px; padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 1100px) { .ds-sws { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ds-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ds-ladder { grid-template-columns: repeat(5, minmax(0, 1fr)); } .ds-ladder .ds-step:nth-child(6) { border-left: none; } .ds-ladder .ds-step:nth-child(n+6) { border-top: 1px solid var(--border); } }
+@media (max-width: 900px) { .ds-top-right .nav-clock { display: none; } .ds-pins { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ds-pin { border-top: 1px solid var(--border); } .ds-pin:nth-child(-n+2) { border-top: none; } .ds-pin:nth-child(odd) { border-left: none; } .ds-pin:last-child { grid-column: 1 / -1; } .ds-two, .ds-motion, .ds-family, .ds-demos { grid-template-columns: minmax(0, 1fr); } .ds-rules, .ds-steps { grid-template-columns: minmax(0, 1fr); } .ds-accent { grid-template-columns: minmax(0, 1fr); } .ds-accent-side { grid-template-rows: none; grid-template-columns: 1fr 1fr; } .ds-pv--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ds-curve { max-width: 360px; } }
+@media (max-width: 640px) { .ds-top .nav-inner { grid-template-columns: auto minmax(0, 1fr); gap: 14px; } .ds-top-right { display: none; } .ds-hero .hero-h1 { white-space: normal; } .ds-sws { grid-template-columns: minmax(0, 1fr); } .ds-tiles { grid-template-columns: minmax(0, 1fr); } .ds-type-row { grid-template-columns: minmax(0, 1fr); gap: 12px; } .ds-weights { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ds-shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ds-shorts figure:last-child { grid-column: 1 / -1; width: calc(50% - 10px); justify-self: center; } .ds-pv--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .ds-pv--nav .nav-clock { display: none; } .ds-pv { padding: 24px 16px; } .ds-intro { margin-top: -16px; } .service-item { gap: 18px; } .ds-ratio i { height: 110px; } .ds-audit thead { display: none; } .ds-audit tr { display: grid; padding-block: 12px; border-bottom: 1px solid var(--border); } .ds-audit td { border: none; padding: 4px 0; white-space: normal; } .ds-audit td:first-child { white-space: normal; } .ds-audit td::before { content: attr(data-l); display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; } }
+@media (max-width: 420px) { .ds-accent-side { grid-template-columns: minmax(0, 1fr); } .ds-ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ds-ladder .ds-step { border-left: none; border-top: 1px solid var(--border); } .ds-ladder .ds-step:nth-child(even) { border-left: 1px solid var(--border); } .ds-ladder .ds-step:nth-child(-n+2) { border-top: none; } }
+</style>
+</head>
+<body>
+
+<nav class="navbar scrolled ds-top" aria-label="Seções do design system">
+  <div class="nav-inner">
+    <a href="#topo" class="nav-logo">Gabriel©</a>
+    <ul class="nav-links" role="list">
+      <li><a href="#auditoria" class="nav-link">Auditoria</a></li>
+      <li class="nav-sep" aria-hidden="true">·</li>
+      <li><a href="#cores" class="nav-link">Cores</a></li>
+      <li class="nav-sep" aria-hidden="true">·</li>
+      <li><a href="#tipografia" class="nav-link">Tipografia</a></li>
+      <li class="nav-sep" aria-hidden="true">·</li>
+      <li><a href="#espaco" class="nav-link">Espaço</a></li>
+      <li class="nav-sep" aria-hidden="true">·</li>
+      <li><a href="#forma" class="nav-link">Forma</a></li>
+      <li class="nav-sep" aria-hidden="true">·</li>
+      <li><a href="#movimento" class="nav-link">Movimento</a></li>
+      <li class="nav-sep" aria-hidden="true">·</li>
+      <li><a href="#componentes" class="nav-link">Componentes</a></li>
+      <li class="nav-sep" aria-hidden="true">·</li>
+      <li><a href="#icones" class="nav-link">Ícones</a></li>
+      <li class="nav-sep" aria-hidden="true">·</li>
+      <li><a href="#tokens" class="nav-link">Tokens</a></li>
+    </ul>
+    <div class="ds-top-right">
+      <span class="nav-clock" id="clock">BRT 00:00:00</span>
+      <button class="nav-cta" type="button" data-copy-kit>Copiar CSS</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<header class="ds-hero ds-gut" id="topo">
+  <div class="noise"></div>
+  <div class="glow-orb" style="width:600px;height:600px;top:-18%;left:-10%"></div>
+  <div class="glow-orb" style="width:420px;height:420px;bottom:0;right:-6%;opacity:.75"></div>
+  <div class="ds-hero-in">
+    <div class="hero-badge"><span class="badge-pulse" aria-hidden="true"></span>Design System · v1.0</div>
+    <h1 class="hero-h1">Gabriel©</h1>
+    <p class="hero-role">Editor de Vídeos &amp; Designer Gráfico</p>
+    <p class="ds-lead">A identidade visual de gabrielpereirapro.com em um só arquivo: cores, tipografia, espaçamento, forma, movimento, 13 componentes e 14 ícones, com o CSS pronto para levar a outro projeto.</p>
+    <div class="ds-actions">
+      <a href="#componentes" class="btn-primary">Ver componentes</a>
+      <button class="btn-outline" type="button" data-copy-kit>Copiar CSS completo
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7H11.5M11.5 7L8 3.5M11.5 7L8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="ds-pins">
+    <div class="ds-pin"><b><i style="background:#080808"></i>#080808</b><span>Fundo, sempre escuro</span></div>
+    <div class="ds-pin"><b><i style="background:#f97316"></i>#f97316</b><span>Laranja, só como sinal</span></div>
+    <div class="ds-pin"><b><i style="background:#f0f0f0"></i>#f0f0f0</b><span>Texto principal</span></div>
+    <div class="ds-pin"><b>Space Grotesk</b><span>Única família, 300 a 700</span></div>
+    <div class="ds-pin"><b>Raio 0 · ease-out longo</b><span>Cantos retos, movimento suave</span></div>
+  </div>
+  <div class="marquee-bar" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Cores</span><span class="m-sep">·</span><span>Tipografia</span><span class="m-sep">·</span><span>Espaçamento</span><span class="m-sep">·</span><span>Forma</span><span class="m-sep">·</span><span>Movimento</span><span class="m-sep">·</span><span>Componentes</span><span class="m-sep">·</span><span>Ícones</span><span class="m-sep">·</span><span>Tokens</span><span class="m-sep">·</span>
+      <span>Cores</span><span class="m-sep">·</span><span>Tipografia</span><span class="m-sep">·</span><span>Espaçamento</span><span class="m-sep">·</span><span>Forma</span><span class="m-sep">·</span><span>Movimento</span><span class="m-sep">·</span><span>Componentes</span><span class="m-sep">·</span><span>Ícones</span><span class="m-sep">·</span><span>Tokens</span><span class="m-sep">·</span>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ PRINCÍPIOS ══════════ -->
+<section class="section ds-band ds-gut" id="principios">
+  <div class="ds-wrap">
+    <header class="section-header"><span class="section-num">00</span><h2 class="section-title">Princípios</h2></header>
+    <p class="ds-intro">Seis regras explicam quase todas as decisões do site. Se um elemento novo seguir estas seis, ele vai parecer parte da marca.</p>
+    <div class="services-list">
+      <article class="service-item"><span class="service-num">01</span><div class="service-body"><h3 class="service-name">Escuro absoluto</h3><p class="service-desc">O fundo é #080808, nunca preto puro nem cinza. Profundidade vem de superfícies um tom acima (#0a0a0a a #111111) e de linhas brancas a 7%, não de sombras.</p></div><svg class="service-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></article>
+      <article class="service-item"><span class="service-num">02</span><div class="service-body"><h3 class="service-name">Laranja é sinal, não decoração</h3><p class="service-desc">#f97316 aparece no que pede atenção: hover, estado ativo, categoria, progresso, a palavra que importa. Em área grande, só como luz difusa a 6–18%.</p></div><svg class="service-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></article>
+      <article class="service-item"><span class="service-num">03</span><div class="service-body"><h3 class="service-name">Cantos retos</h3><p class="service-desc">Botões, cards, tags, campos e modais têm raio 0. Círculo (50%) só para pontos, botões de play e luzes.</p></div><svg class="service-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></article>
+      <article class="service-item"><span class="service-num">04</span><div class="service-body"><h3 class="service-name">Uma família, contraste de peso</h3><p class="service-desc">Tudo em Space Grotesk. A hierarquia vem do peso: 700 apertado para nomes, 300 leve para títulos de seção, 600 em caixa-alta espaçada para rótulos.</p></div><svg class="service-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></article>
+      <article class="service-item"><span class="service-num">05</span><div class="service-body"><h3 class="service-name">Movimento lento que assenta</h3><p class="service-desc">Uma curva só, cubic-bezier(0.22, 1, 0.36, 1): começa rápido e pousa devagar. Hover sobe de 3 a 8px; entradas sobem 24px em 0,9s.</p></div><svg class="service-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></article>
+      <article class="service-item"><span class="service-num">06</span><div class="service-body"><h3 class="service-name">Textura quase invisível</h3><p class="service-desc">Ruído a 4,2%, grade de 32px a 2,2% e luzes laranja desfocadas dão matéria ao preto sem que ninguém perceba de onde vem.</p></div><svg class="service-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ AUDITORIA ══════════ -->
+<section class="section ds-band ds-gut" id="auditoria">
+  <div class="ds-wrap">
+    <header class="section-header"><span class="section-num">01</span><h2 class="section-title">Auditoria do site</h2></header>
+    <p class="ds-intro">Medido em assets/css/style.css (2.354 linhas). A identidade é coerente; o que se espalhou foram os valores. O kit desta página consolida cada um deles.</p>
+    <div class="ds-scroll">
+      <table class="ds-audit">
+        <thead><tr><th>Tema</th><th>No site hoje</th><th>No design system</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Tema">Cores</td><td data-l="No site hoje"><b>14 hex + 58 rgba</b> diferentes, escritos direto nas regras</td><td data-l="No design system">21 tokens nomeados (neutros, linhas, laranja, vidro)</td></tr>
+          <tr><td data-l="Tema">Laranja</td><td data-l="No site hoje">#f97316 digitado à mão <b>13 vezes</b>, além de 13 usos de var(--accent)</td><td data-l="No design system">Sempre var(--accent), com variações --accent-hi e --accent-deep</td></tr>
+          <tr><td data-l="Tema">Contraste</td><td data-l="No site hoje">#505050 tem <b>2,48:1</b> sobre o fundo (o mínimo AA é 4,5:1) e é usado em descrições, papéis dos cards e rodapé</td><td data-l="No design system">Texto legível em --muted-lg #8a8a8a (5,8:1); #505050 só em números, separadores e relógio</td></tr>
+          <tr><td data-l="Tema">Botão de play</td><td data-l="No site hoje">Ícone branco sobre laranja: <b>2,8:1</b></td><td data-l="No design system">Ícone em #080808 sobre laranja: 7,14:1</td></tr>
+          <tr><td data-l="Tema">Tamanhos de fonte</td><td data-l="No site hoje"><b>20 valores</b>, incluindo 10, 10,5, 11, 11,5, 12, 12,5, 13 e 13,5px</td><td data-l="No design system">Escala de 12 tokens (4 fluidos, 8 fixos) para tudo que for novo; os componentes do site mantêm os tamanhos originais</td></tr>
+          <tr><td data-l="Tema">Espaçamento entre letras</td><td data-l="No site hoje"><b>16 valores</b> de −0,045em a 0,12em</td><td data-l="No design system">5 tokens para uso novo: display, título, ajustado, rótulo, largo</td></tr>
+          <tr><td data-l="Tema">Raio</td><td data-l="No site hoje">0 em quase tudo; <b>8px, 2px e 1,5px</b> em scrollbar e player</td><td data-l="No design system">0 para toda caixa, 50% só para círculos; micro-exceções documentadas</td></tr>
+          <tr><td data-l="Tema">Breakpoints</td><td data-l="No site hoje"><b>4 larguras</b> (640, 680, 768, 960) + pointer: coarse</td><td data-l="No design system">960 e 640 + pointer: coarse para efeitos pesados</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CORES ══════════ -->
+<section class="section ds-band ds-gut" id="cores">
+  <div class="ds-wrap">
+    <header class="section-header"><span class="section-num">02</span><h2 class="section-title">Cores</h2></header>
+    <p class="ds-intro">Um laranja sobre uma escada de pretos. Clique em qualquer cor para copiar o valor; o selo mostra o contraste do texto sobre o fundo #080808.</p>
+
+    <div class="ds-accent">
+      <button class="ds-accent-main" type="button" data-copy="#f97316">
+        <span class="ds-mono">--accent</span>
+        <strong>#f97316</strong>
+        <p>Hover, foco, estado ativo, categoria, progresso e a palavra-chave de um título. Contraste 7,14:1 sobre o fundo; texto escuro em cima dele.</p>
+      </button>
+      <div class="ds-accent-side">
+        <button type="button" data-copy="#fb8836" style="background:#fb8836;color:#080808"><b>#fb8836</b><span>--accent-hi · hover do scrollbar</span></button>
+        <button type="button" data-copy="#c2560c" style="background:#c2560c;color:#080808"><b>#c2560c</b><span>--accent-deep · base de gradiente</span></button>
+      </div>
+    </div>
+
+    <h3 class="ds-h">Neutros</h3>
+    <div class="ds-sws" id="neutrals"></div>
+
+    <h3 class="ds-h">Laranja por transparência</h3>
+    <div class="ds-ladder" id="ladder-o"></div>
+
+    <h3 class="ds-h">Branco por transparência</h3>
+    <div class="ds-ladder" id="ladder-w"></div>
+  </div>
+</section>
+
+<!-- ══════════ TIPOGRAFIA ══════════ -->
+<section class="section ds-band ds-gut" id="tipografia">
+  <div class="ds-wrap">
+    <header class="section-header"><span class="section-num">03</span><h2 class="section-title">Tipografia</h2></header>
+    <p class="ds-intro">Space Grotesk, do Google Fonts, em cinco pesos. Nenhuma outra família aparece no site.</p>
+    <div class="ds-family">
+      <div class="ds-aa">Aa<em>.</em></div>
+      <div>
+        <p class="ds-mono" style="color:var(--muted-lg);margin-bottom:16px">font-family: 'Space Grotesk', sans-serif</p>
+        <div class="ds-weights">
+          <div><b style="font-weight:300">Gp</b><span>300 Light</span></div>
+          <div><b style="font-weight:400">Gp</b><span>400 Regular</span></div>
+          <div><b style="font-weight:500">Gp</b><span>500 Medium</span></div>
+          <div><b style="font-weight:600">Gp</b><span>600 Semibold</span></div>
+          <div><b style="font-weight:700">Gp</b><span>700 Bold</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="typescale"></div>
+    <div class="ds-rules">
+      <div class="ds-rule"><b>Títulos grandes apertados</b><p>Acima de 36px, espaçamento entre −0,03em e −0,045em e altura de linha entre 0,9 e 1.</p></div>
+      <div class="ds-rule"><b>Rótulos em caixa-alta</b><p>10–11px, peso 600, espaçamento 0,08–0,1em. Nunca acima de 12,5px, nunca em frases longas.</p></div>
+      <div class="ds-rule"><b>Corpo arejado</b><p>16–18px com altura de linha 1,78, em #8a8a8a. O branco #f0f0f0 fica para títulos e valores.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ESPAÇO E LAYOUT ══════════ -->
+<section class="section ds-band ds-gut" id="espaco">
+  <div class="ds-wrap">
+    <header class="section-header"><span class="section-num">04</span><h2 class="section-title">Espaço e layout</h2></header>
+    <p class="ds-intro">Uma escala de 4 em 4 até 28px, depois saltos largos. As seções respiram muito (108px), os grupos internos ficam próximos.</p>
+    <div class="ds-two">
+      <div>
+        <h3 class="ds-h">Escala de espaçamento</h3>
+        <div id="spacing"></div>
+      </div>
+      <div>
+        <h3 class="ds-h">Contêineres</h3>
+        <div class="ds-cont">
+          <p><b>1440px</b> · grid de trabalhos (--max-w-wide)</p>
+          <div class="ds-cont-in">
+            <p><b>1120px</b> · conteúdo (--max-w), margens de 40px · 24px no celular</p>
+            <div class="ds-cont-in"><p><b>64px</b> · altura da navegação (--nav-h)</p></div>
+          </div>
+        </div>
+        <h3 class="ds-h">Grid de projetos</h3>
+        <p class="ds-note">3 colunas com 28px de vão; 2 colunas abaixo de 960px; vão de 14px abaixo de 640px.</p>
+        <div class="ds-grid-demo"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+
+    <h3 class="ds-h">Proporções</h3>
+    <div class="ds-ratios">
+      <div class="ds-ratio"><i style="aspect-ratio:4/5"></i><b>4 : 5</b><span>Capa de projeto, carrossel</span></div>
+      <div class="ds-ratio"><i style="aspect-ratio:9/16"></i><b>9 : 16</b><span>Reels, Shorts, vitrine</span></div>
+      <div class="ds-ratio"><i style="aspect-ratio:16/9"></i><b>16 : 9</b><span>Banner, vídeo longo</span></div>
+      <div class="ds-ratio"><i style="aspect-ratio:16/10"></i><b>16 : 10</b><span>Imagem de galeria</span></div>
+    </div>
+
+    <h3 class="ds-h">Breakpoints</h3>
+    <div class="ds-scroll">
+      <table class="ds-bp">
+        <thead><tr><th>Regra</th><th>O que muda</th></tr></thead>
+        <tbody>
+          <tr><td class="ds-mono">max-width: 960px</td><td><b>Tablet.</b> Grid de projetos vai a 2 colunas; colunas lado a lado empilham.</td></tr>
+          <tr><td class="ds-mono">max-width: 640px</td><td><b>Celular.</b> Margens de 24px, seções com 80px, links da navegação somem e entra o botão Contato.</td></tr>
+          <tr><td class="ds-mono">pointer: coarse</td><td><b>Toque.</b> Desliga ruído, luzes e brilho do cursor; o hero só esmaece, sem escala.</td></tr>
+          <tr><td class="ds-mono">prefers-reduced-motion</td><td><b>Acessibilidade.</b> Para a faixa corrida, o pulso e as entradas animadas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FORMA E SUPERFÍCIE ══════════ -->
+<section class="section ds-band ds-gut" id="forma">
+  <div class="ds-wrap">
+    <header class="section-header"><span class="section-num">05</span><h2 class="section-title">Forma e superfície</h2></header>
+    <p class="ds-intro">Caixas retas de linha fina, empilhadas em camadas de luz. Passe o mouse no último bloco para ver o brilho que segue o cursor.</p>
+    <h3 class="ds-h">Bordas</h3>
+    <div class="ds-tiles">
+      <div class="ds-tile"><div class="ds-tile-v"><div class="ds-sq" style="border-color:rgba(255,255,255,.07)"></div></div><b>--border · 7%</b><span>Divisórias, cards, contorno padrão</span></div>
+      <div class="ds-tile"><div class="ds-tile-v"><div class="ds-sq" style="border-color:rgba(255,255,255,.14)"></div></div><b>--border-m · 14%</b><span>Botões de contorno, controles</span></div>
+      <div class="ds-tile"><div class="ds-tile-v"><div class="ds-sq" style="border-color:rgba(255,255,255,.3)"></div></div><b>--border-h · 30%</b><span>Contorno em hover</span></div>
+      <div class="ds-tile"><div class="ds-tile-v"><div class="ds-sq" style="border-color:rgba(249,115,22,.22)"></div></div><b>--accent-line · 22%</b><span>Card ou miniatura em hover</span></div>
+    </div>
+    <h3 class="ds-h">Superfícies e efeitos</h3>
+    <div class="ds-tiles">
+      <div class="ds-tile"><div class="ds-tile-v"><div class="noise" style="opacity:.12"></div><span class="ds-note" style="position:relative">ruído ×3 para ver</span></div><b>.noise · 4,2%</b><span>Granulado SVG sobre o hero</span></div>
+      <div class="ds-tile"><div class="ds-tile-v grid-bg"></div><b>.grid-bg · 32px</b><span>Grade a 2,2% dentro das capas</span></div>
+      <div class="ds-tile"><div class="ds-tile-v"><div class="ds-glass-bg"></div><div class="ds-glass">Card de vidro<br>fundo 72% + desfoque 20px</div></div><b>--glass + blur(20px)</b><span>Navegação, card de informações</span></div>
+      <div class="ds-tile"><div class="ds-tile-v ds-follow" id="follow"><div class="cursor-glow"></div></div><b>.cursor-glow</b><span>Luz que segue o mouse, movida por transform</span></div>
+    </div>
+    <h3 class="ds-h">Camadas</h3>
+    <div class="ds-scroll">
+      <table class="ds-bp">
+        <thead><tr><th>z-index</th><th>Camada</th></tr></thead>
+        <tbody>
+          <tr><td class="ds-mono">0</td><td><b>Hero fixo.</b> Fica atrás; as seções deslizam por cima.</td></tr>
+          <tr><td class="ds-mono">10</td><td><b>Seções e rodapé.</b> Fundo sólido #080808 cobrindo o hero.</td></tr>
+          <tr><td class="ds-mono">100 · 200</td><td><b>Botão Voltar · navegação.</b></td></tr>
+          <tr><td class="ds-mono">997 · 998</td><td><b>Vinhetas de borda · brilho do cursor.</b> Sem clique (pointer-events: none).</td></tr>
+          <tr><td class="ds-mono">2000 · 9998</td><td><b>Modal de vídeo · transição de página.</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MOVIMENTO ══════════ -->
+<section class="section ds-band ds-gut" id="movimento">
+  <div class="ds-wrap">
+    <header class="section-header"><span class="section-num">06</span><h2 class="section-title">Movimento</h2></header>
+    <p class="ds-intro">Uma única curva para tudo que se move. Cor muda rápido; posição e entrada levam mais tempo.</p>
+    <div class="ds-motion">
+      <div class="ds-curve">
+        <svg viewBox="0 0 220 220" role="img" aria-label="Curva cubic-bezier 0.22, 1, 0.36, 1">
+          <rect x="10" y="10" width="200" height="200" fill="none" stroke="rgba(255,255,255,.07)"/>
+          <line x1="10" y1="210" x2="54" y2="10" stroke="rgba(255,255,255,.18)" stroke-dasharray="3 3"/>
+          <line x1="210" y1="10" x2="82" y2="10" stroke="rgba(255,255,255,.18)" stroke-dasharray="3 3"/>
+          <path d="M10 210 C54 10 82 10 210 10" fill="none" stroke="#f97316" stroke-width="3"/>
+          <circle cx="54" cy="10" r="4" fill="#080808" stroke="#f97316" stroke-width="1.5"/>
+          <circle cx="82" cy="10" r="4" fill="#080808" stroke="#f97316" stroke-width="1.5"/>
+          <circle cx="10" cy="210" r="4" fill="#f97316"/>
+          <circle cx="210" cy="10" r="4" fill="#f97316"/>
+        </svg>
+        <p class="ds-mono" style="color:var(--accent)">--ease: cubic-bezier(0.22, 1, 0.36, 1)</p>
+        <p>Chega a 90% do caminho em cerca de um terço do tempo e passa o resto assentando.</p>
+      </div>
+      <div>
+        <div id="durations"></div>
+        <h3 class="ds-h" style="margin-top:36px">Entrada ao rolar</h3>
+        <p class="ds-note">Sobe 24px e aparece em 0,9s; itens vizinhos entram com 80ms de atraso entre si.</p>
+        <div class="ds-rv" id="rv">
+          <div data-reveal class="revealed">atraso 0ms</div>
+          <div data-reveal class="revealed">atraso 80ms</div>
+          <div data-reveal class="revealed">atraso 160ms</div>
+        </div>
+        <p style="margin-top:16px"><button class="btn-outline" type="button" id="rv-play">Reproduzir entrada</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ COMPONENTES ══════════ -->
+<section class="section ds-band ds-gut" id="componentes">
+  <div class="ds-wrap">
+    <header class="section-header"><span class="section-num">07</span><h2 class="section-title">Componentes</h2></header>
+    <p class="ds-intro">Os 13 componentes do site, vivos e com as mesmas classes do kit. Passe o mouse para ver os estados; abra "Código HTML" para copiar a estrutura.</p>
+    <div class="ds-demos">
+
+      <div class="ds-demo ds-demo--wide">
+        <div class="ds-demo-head"><b>1 · Navegação</b><span>Topo de todas as páginas; ganha vidro com .scrolled</span></div>
+        <div class="ds-pv ds-pv--nav" data-snip>
+          <nav class="navbar scrolled">
+            <div class="nav-inner">
+              <a href="#" class="nav-logo">Gabriel©</a>
+              <ul class="nav-links" role="list">
+                <li><a href="#" class="nav-link">Início</a></li>
+                <li class="nav-sep" aria-hidden="true">·</li>
+                <li><a href="#" class="nav-link">Trabalhos</a></li>
+                <li class="nav-sep" aria-hidden="true">·</li>
+                <li><a href="#" class="nav-link">Contato</a></li>
+              </ul>
+              <span class="nav-clock">BRT 14:32:08</span>
+            </div>
+          </nav>
+        </div>
+      </div>
+
+      <div class="ds-demo ds-demo--wide">
+        <div class="ds-demo-head"><b>2 · Botões</b><span>Primário, contorno, WhatsApp, destaque, voltar, alternar e ícones</span></div>
+        <div class="ds-pv" data-snip>
+          <a href="#" class="btn-primary">Ver Trabalhos</a>
+          <a href="#" class="btn-outline">Entrar em contato <i data-icon="arrow"></i></a>
+          <a href="#" class="nav-cta"><i data-icon="whatsapp"></i> Entrar em contato</a>
+          <a href="#" class="btn-accent">Contato</a>
+          <a href="#" class="btn-back"><i data-icon="back"></i> Voltar</a>
+          <button class="btn-outline" type="button" data-toggle-more><span>Ver mais projetos</span> <i data-icon="chevron"></i></button>
+          <button class="icon-btn" type="button" aria-label="Anterior"><i data-icon="left"></i></button>
+          <button class="icon-btn" type="button" aria-label="Próximo"><i data-icon="right"></i></button>
+          <button class="icon-btn icon-btn--lg" type="button" aria-label="Fechar"><i data-icon="close"></i></button>
+        </div>
+      </div>
+
+      <div class="ds-demo">
+        <div class="ds-demo-head"><b>3 · Selo de disponibilidade</b><span>Hero; ponto laranja pulsando</span></div>
+        <div class="ds-pv ds-pv--center" data-snip>
+          <div class="hero-badge"><span class="badge-pulse" aria-hidden="true"></span>Disponível para projetos</div>
+        </div>
+      </div>
+
+      <div class="ds-demo">
+        <div class="ds-demo-head"><b>4 · Cabeçalho de seção</b><span>Número + título leve + linha</span></div>
+        <div class="ds-pv ds-pv--col" data-snip>
+          <header class="section-header" style="margin-bottom:0">
+            <span class="section-num">01</span>
+            <h2 class="section-title">Trabalhos Selecionados</h2>
+          </header>
+        </div>
+      </div>
+
+      <div class="ds-demo ds-demo--wide">
+        <div class="ds-demo-head"><b>5 · Card de projeto</b><span>Grid da home; sobe 8px e acende a borda no hover</span></div>
+        <div class="ds-pv ds-pv--grid" data-snip>
+          <a href="#" class="work-card">
+            <div class="work-thumb"><div class="ds-media ds-thumb-1"></div>
+              <div class="work-thumb-overlay"><span class="work-play-icon" aria-hidden="true"><i data-icon="play"></i></span></div>
+            </div>
+            <div class="work-meta"><h3 class="work-title">Fynde</h3><p class="work-role">Ecossistema &amp; Gestão de Investimento Imobiliário</p></div>
+          </a>
+          <a href="#" class="work-card">
+            <div class="work-thumb"><div class="ds-media ds-thumb-2"></div>
+              <div class="work-thumb-overlay"><span class="work-play-icon" aria-hidden="true"><i data-icon="play"></i></span></div>
+            </div>
+            <div class="work-meta"><h3 class="work-title">FC Dermatologia</h3><p class="work-role">Dermatologia Clínica, Estética &amp; Capilar</p></div>
+          </a>
+          <a href="#" class="work-card">
+            <div class="work-thumb"><div class="ds-media ds-thumb-3"></div>
+              <div class="work-thumb-overlay"><span class="work-play-icon" aria-hidden="true"><i data-icon="play"></i></span></div>
+            </div>
+            <div class="work-meta"><h3 class="work-title">Vida Italiana na Prática</h3><p class="work-role">Consultoria de Imigração para Itália</p></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="ds-demo ds-demo--wide">
+        <div class="ds-demo-head"><b>6 · Lista de serviços</b><span>Linha lateral laranja e seta no hover</span></div>
+        <div class="ds-pv ds-pv--col" data-snip>
+          <article class="service-item">
+            <span class="service-num">01</span>
+            <div class="service-body"><h3 class="service-name">Edição de Reels &amp; Shorts</h3><p class="service-desc">Conteúdo de formato curto otimizado para engajamento máximo em Instagram, TikTok e YouTube Shorts.</p></div>
+            <i data-icon="service"></i>
+          </article>
+          <article class="service-item">
+            <span class="service-num">02</span>
+            <div class="service-body"><h3 class="service-name">Motion Graphics &amp; VFX</h3><p class="service-desc">Animações e efeitos visuais que elevam a qualidade do conteúdo e reforçam a identidade da marca.</p></div>
+            <i data-icon="service"></i>
+          </article>
+        </div>
+      </div>
+
+      <div class="ds-demo">
+        <div class="ds-demo-head"><b>7 · Rótulos e tags</b><span>Categoria, tags de projeto e de ferramenta</span></div>
+        <div class="ds-pv" data-snip>
+          <span class="eyebrow">Edição de Vídeos &amp; Design Gráfico · 2026</span>
+          <span class="tag">CapCut</span>
+          <span class="tag">Adobe Photoshop</span>
+          <span class="tool-tag">After Effects</span>
+          <span class="tool-tag">Premiere Pro</span>
+        </div>
+      </div>
+
+      <div class="ds-demo">
+        <div class="ds-demo-head"><b>8 · Contato</b><span>Chamada final com a palavra em laranja</span></div>
+        <div class="ds-pv ds-pv--col" data-snip>
+          <h2 class="contact-title">Vamos criar<br>algo <em class="contact-em">juntos?</em></h2>
+          <div style="display:flex;flex-wrap:wrap;gap:24px">
+            <a href="#" class="social-link"><i data-icon="instagram"></i> Instagram</a>
+            <a href="#" class="social-link"><i data-icon="linkedin"></i> LinkedIn</a>
+            <a href="#" class="social-link"><i data-icon="whatsapp"></i> WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-demo ds-demo--wide">
+        <div class="ds-demo-head"><b>9 · Card de informações</b><span>Vidro no canto do hero das páginas de projeto</span></div>
+        <div class="ds-pv ds-pv--banner" data-snip>
+          <div class="info-card">
+            <span class="info-card-title">Sobre o Projeto</span>
+            <p class="info-card-desc">Produção de vídeos para posicionar a marca como referência no seu nicho, com autoridade e conexão real com o público.</p>
+            <div class="pi-row"><span class="pi-label">Cliente</span><span class="pi-val">FC Dermatologia</span></div>
+            <div class="pi-row"><span class="pi-label">Categoria</span><span class="pi-val">Edição de Vídeos &amp; Design Gráfico</span></div>
+            <div class="pi-row"><span class="pi-label">Ano</span><span class="pi-val">2026</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-demo">
+        <div class="ds-demo-head"><b>10 · Carrossel</b><span>4:5, setas, contador e pontos; arraste ou use ← →</span></div>
+        <div class="ds-pv ds-pv--center" data-snip>
+          <div class="carousel ds-car">
+            <div class="carousel-track" tabindex="0" aria-label="Carrossel de exemplo">
+              <div class="carousel-slide"><div class="ds-slide ds-s1">Antes de editar, roteirize.</div></div>
+              <div class="carousel-slide"><div class="ds-slide ds-s2">3 cortes que prendem a atenção</div></div>
+              <div class="carousel-slide"><div class="ds-slide ds-s3">Salve para rever depois.</div></div>
+            </div>
+            <button class="icon-btn carousel-btn--prev" type="button" aria-label="Anterior"><i data-icon="left"></i></button>
+            <button class="icon-btn carousel-btn--next" type="button" aria-label="Próximo"><i data-icon="right"></i></button>
+            <span class="carousel-counter">1 / 3</span>
+            <div class="carousel-dots"><button class="carousel-dot active" type="button" aria-label="Slide 1"></button><button class="carousel-dot" type="button" aria-label="Slide 2"></button><button class="carousel-dot" type="button" aria-label="Slide 3"></button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-demo">
+        <div class="ds-demo-head"><b>11 · Faixa corrida</b><span>Base do hero; 32s por volta</span></div>
+        <div class="ds-pv ds-pv--col" data-snip>
+          <div class="marquee-bar" aria-hidden="true">
+            <div class="marquee-track">
+              <span>Reels</span><span class="m-sep">·</span><span>YouTube</span><span class="m-sep">·</span><span>Motion Graphics</span><span class="m-sep">·</span><span>Landing Pages</span><span class="m-sep">·</span><span>Color Grading</span><span class="m-sep">·</span>
+              <span>Reels</span><span class="m-sep">·</span><span>YouTube</span><span class="m-sep">·</span><span>Motion Graphics</span><span class="m-sep">·</span><span>Landing Pages</span><span class="m-sep">·</span><span>Color Grading</span><span class="m-sep">·</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-demo ds-demo--wide">
+        <div class="ds-demo-head"><b>12 · Vídeo vertical</b><span>Capa com play, player com forma de onda (clique em ▶) e card da vitrine</span></div>
+        <div class="ds-pv ds-pv--center" data-snip>
+          <div class="ds-shorts">
+            <figure>
+              <div class="shorts-item"><div class="ds-media ds-v1"></div><button class="yt-big-play" type="button" aria-label="Reproduzir"><i data-icon="bigplay"></i></button></div>
+              <figcaption>Capa</figcaption>
+            </figure>
+            <figure>
+              <div class="shorts-item" id="player"><div class="ds-media ds-v2"></div>
+                <div class="yt-bar">
+                  <button class="yt-pp" type="button" aria-label="Reproduzir ou pausar"><i data-icon="pp-play" class="ic-play"></i><i data-icon="pp-pause" class="ic-pause"></i></button>
+                  <div class="yt-scrub"><div class="yt-wave"></div><div class="yt-rail"><div class="yt-done"></div><div class="yt-head"><span class="yt-cur">00:00</span></div></div><span class="yt-t0">00:00</span><span class="yt-t1">00:30</span></div>
+                  <button class="yt-fs" type="button" aria-label="Tela cheia"><i data-icon="fullscreen"></i></button>
+                </div>
+              </div>
+              <figcaption>Player</figcaption>
+            </figure>
+            <figure>
+              <div class="reel-item"><div class="reel-media ds-v3"></div>
+                <div class="reel-item-overlay"><span class="reel-item-tag">Reels</span><span class="reel-item-label">Chevy SUV Z71</span></div>
+                <div class="reel-play" aria-hidden="true"><i data-icon="reelplay"></i></div>
+              </div>
+              <figcaption>Vitrine (hover)</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-demo ds-demo--wide">
+        <div class="ds-demo-head"><b>13 · Rodapé</b><span>Nome à esquerda, crédito à direita</span></div>
+        <div class="ds-pv ds-pv--col" style="padding:0" data-snip>
+          <footer class="footer">
+            <div class="footer-inner">
+              <span class="footer-name">Gabriel Pereira dos Santos</span>
+              <span class="footer-copy">© 2026 · Editor de Vídeos &amp; Designer Gráfico</span>
+            </div>
+          </footer>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ÍCONES ══════════ -->
+<section class="section ds-band ds-gut" id="icones">
+  <div class="ds-wrap">
+    <header class="section-header"><span class="section-num">08</span><h2 class="section-title">Ícones</h2></header>
+    <p class="ds-intro">SVG em linha, traço de 1,4–1,5px com pontas arredondadas, cor herdada (currentColor). Clique para copiar o SVG.</p>
+    <div class="ds-icons" id="icons"></div>
+  </div>
+</section>
+
+<!-- ══════════ TOKENS ══════════ -->
+<section class="section ds-band ds-gut" id="tokens">
+  <div class="ds-wrap">
+    <header class="section-header"><span class="section-num">09</span><h2 class="section-title">Levar para outro projeto</h2></header>
+    <p class="ds-intro">Três passos. O CSS abaixo é exatamente o que esta página usa, então o que você vê aqui é o que você leva.</p>
+    <ol class="ds-steps">
+      <li><b>1. Carregue a fonte</b>Cole no &lt;head&gt;:<code>&lt;link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"&gt;</code></li>
+      <li><b>2. Cole o CSS</b>Copie o bloco abaixo para um arquivo brand.css e importe antes do CSS do projeto. Ele traz tokens, base e os 13 componentes.</li>
+      <li><b>3. Use as classes</b>Abra "Código HTML" em cada componente e cole a estrutura. Para cores e medidas novas, use sempre os tokens (var(--accent), var(--s-6)…).</li>
+    </ol>
+    <div class="ds-demo">
+      <div class="ds-demo-head"><b>brand.css</b><span id="kit-size"></span></div>
+      <div class="ds-pre"><button class="ds-copy" type="button" data-copy-kit>Copiar</button><pre><code id="kit-code"></code></pre></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer ds-foot">
+  <div class="footer-inner">
+    <span class="footer-name">Gabriel Pereira dos Santos</span>
+    <span class="footer-copy">Design System v1.0 · gabrielpereirapro.com</span>
+  </div>
+</footer>
+
+<div class="ds-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* ── Ícones (fonte única: snippets e grade usam estes SVGs) ── */
+  const WA = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zm8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z';
+  const ST = 'stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
+  const ICONS = {
+    arrow:      { n: 'Seta', s: 13, vb: 14, b: `<path d="M2.5 7H11.5M11.5 7L8 3.5M11.5 7L8 10.5" ${ST} stroke-width="1.4"/>` },
+    back:       { n: 'Voltar', s: 14, vb: 14, b: `<path d="M11.5 7H2.5M2.5 7L6 3.5M2.5 7L6 10.5" ${ST} stroke-width="1.5"/>` },
+    chevron:    { n: 'Expandir', s: 14, vb: 14, b: `<path d="M3.5 5L7 8.5L10.5 5" ${ST} stroke-width="1.4"/>` },
+    left:       { n: 'Anterior', s: 14, vb: 14, b: `<path d="M8.5 2.5L3.5 7L8.5 11.5" ${ST} stroke-width="1.4"/>` },
+    right:      { n: 'Próximo', s: 14, vb: 14, b: `<path d="M5.5 2.5L10.5 7L5.5 11.5" ${ST} stroke-width="1.4"/>` },
+    close:      { n: 'Fechar', s: 14, vb: 14, b: `<path d="M1.5 1.5L12.5 12.5M12.5 1.5L1.5 12.5" ${ST} stroke-width="1.5"/>` },
+    service:    { n: 'Seta de serviço', s: 18, vb: 20, cls: 'service-arrow', b: `<path d="M4 10H16M16 10L11 5M16 10L11 15" ${ST} stroke-width="1.5"/>` },
+    play:       { n: 'Play', s: 20, vb: 20, b: '<path d="M5 3.5L17 10L5 16.5V3.5Z" fill="currentColor"/>' },
+    bigplay:    { n: 'Play grande', s: 18, vb: 18, hide: true, b: '<path d="M4 2.5L15.5 9L4 15.5V2.5Z" fill="currentColor"/>' },
+    reelplay:   { n: 'Play vitrine', s: 12, vb: 10, vbh: 12, hide: true, b: '<path d="M1.5 1L9 6L1.5 11V1Z" fill="currentColor"/>' },
+    'pp-play':  { n: 'Play mini', s: 13, vb: 13, hide: true, b: '<path d="M3 1.5L11.5 6.5L3 11.5V1.5Z" fill="currentColor"/>' },
+    'pp-pause': { n: 'Pausa', s: 13, vb: 13, b: '<rect x="2" y="1.5" width="3.5" height="10" rx="1" fill="currentColor"/><rect x="7.5" y="1.5" width="3.5" height="10" rx="1" fill="currentColor"/>' },
+    volume:     { n: 'Volume', s: 14, vb: 14, b: `<path d="M2 5h3l4-3v10L5 9H2V5z" fill="currentColor"/><path d="M10.5 5.5a2.5 2.5 0 0 1 0 3" ${ST} stroke-width="1.2"/>` },
+    fullscreen: { n: 'Tela cheia', s: 13, vb: 13, b: `<path d="M1 5V1h4M8 1h4v4M12 8v4H8M5 12H1V8" ${ST} stroke-width="1.3"/>` },
+    whatsapp:   { n: 'WhatsApp', s: 15, vb: 24, b: `<path d="${WA}" fill="currentColor"/>` },
+    instagram:  { n: 'Instagram', s: 17, vb: 24, b: `<g fill="none" ${ST} stroke-width="1.7"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></g>` },
+    linkedin:   { n: 'LinkedIn', s: 17, vb: 24, b: `<g fill="none" ${ST} stroke-width="1.7"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></g>` },
+  };
+  const svg = (k, extraCls, bare) => {
+    const i = ICONS[k];
+    const h = i.vbh || i.vb;
+    const cls = bare ? '' : [i.cls, extraCls].filter(Boolean).join(' ');
+    return `<svg${cls ? ` class="${cls}"` : ''} width="${i.s}" height="${Math.round(i.s * h / i.vb)}" viewBox="0 0 ${i.vb} ${h}" fill="none" aria-hidden="true">${i.b}</svg>`;
+  };
+  $$('i[data-icon]').forEach(el => { el.outerHTML = svg(el.dataset.icon, el.className); });
+
+  /* ── Toast e cópia ── */
+  const toast = $('#toast');
+  let tId;
+  const say = msg => { toast.textContent = msg; toast.classList.add('show'); clearTimeout(tId); tId = setTimeout(() => toast.classList.remove('show'), 1800); };
+  const copy = async (text, label) => {
+    try { await navigator.clipboard.writeText(text); say(label + ' copiado'); }
+    catch (e) { say('Não foi possível copiar; selecione o texto manualmente'); }
+  };
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-copy]');
+    if (c) copy(c.dataset.copy, c.dataset.copy);
+    const k = e.target.closest('[data-copy-kit]');
+    if (k) copy(KIT, 'CSS do kit');
+  });
+
+  /* ── Snippets de código gerados a partir das prévias ── */
+  const dedent = html => {
+    const lines = html.replace(/\s+$/, '').split('\n').filter((l, i) => i > 0 || l.trim());
+    const ind = Math.min(...lines.filter(l => l.trim()).map(l => l.match(/^ */)[0].length));
+    return lines.map(l => l.slice(ind)).join('\n').replace(/ class=""/g, '');
+  };
+  $$('[data-snip]').forEach(pv => {
+    const code = dedent(pv.innerHTML);
+    const d = document.createElement('details');
+    d.className = 'ds-code';
+    d.innerHTML = '<summary>Código HTML</summary><div class="ds-pre"><button class="ds-copy" type="button">Copiar</button><pre><code></code></pre></div>';
+    d.querySelector('code').textContent = code;
+    d.querySelector('.ds-copy').addEventListener('click', () => copy(code, 'HTML'));
+    pv.after(d);
+  });
+
+  /* ── CSS do kit (lido do próprio <style id="brand-kit">) ── */
+  const KIT = $('#brand-kit').textContent.trim() + '\n';
+  $('#kit-code').textContent = KIT;
+  $('#kit-size').textContent = KIT.split('\n').length + ' linhas · ' + (new Blob([KIT]).size / 1024).toFixed(1) + ' KB';
+
+  /* ── Contraste (WCAG) calculado a partir dos hex ── */
+  const lum = hex => {
+    const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const badge = r => {
+    const v = r.toFixed(2).replace('.', ',') + ':1';
+    if (r >= 7) return `<span class="ds-cr ok">${v} · AAA</span>`;
+    if (r >= 4.5) return `<span class="ds-cr ok">${v} · AA</span>`;
+    return `<span class="ds-cr bad">${v} · só decorativo</span>`;
+  };
+
+  /* ── Neutros ── */
+  const NEUTRALS = [
+    { n: 'Fundo', t: '--bg', v: '#080808', u: 'Fundo de todas as páginas', bg: true },
+    { n: 'Superfície', t: '--surface', v: '#111111', u: 'Placeholders, foto, capas sem imagem', bg: true },
+    { n: 'Superfície 2', t: '--surface-2', v: '#0f0f0f', u: 'Variação de capa no grid', bg: true },
+    { n: 'Superfície 3', t: '--surface-3', v: '#0d0d0d', u: 'Trilho do scrollbar, itens da vitrine', bg: true },
+    { n: 'Superfície 4', t: '--surface-4', v: '#0a0a0a', u: 'Fundo de vídeo, carrossel e galeria', bg: true },
+    { n: 'Texto', t: '--text', v: '#f0f0f0', u: 'Títulos, nomes e valores' },
+    { n: 'Texto secundário', t: '--muted-lg', v: '#8a8a8a', u: 'Parágrafos, legendas, rótulos' },
+    { n: 'Apagado', t: '--muted', v: '#505050', u: 'Números de seção, separadores, relógio' },
+  ];
+  $('#neutrals').innerHTML = NEUTRALS.map(c => {
+    const r = c.bg ? ratio('#f0f0f0', c.v) : ratio(c.v, '#080808');
+    const ink = lum(c.v) > 0.18 ? '#080808' : '#f0f0f0';
+    const note = c.bg ? 'texto #f0f0f0 em cima' : 'sobre #080808';
+    return `<button class="ds-sw" type="button" data-copy="${c.v}">
+      <span class="ds-sw-chip" style="background:${c.v};color:${ink}">Aa</span>
+      <span class="ds-sw-info"><b>${esc(c.n)}</b><span class="ds-mono">${c.t} · ${c.v}</span><small>${esc(c.u)}</small>${badge(r)}<small>${note}</small></span>
+    </button>`;
+  }).join('');
+
+  /* ── Escadas de transparência ── */
+  const LADDER_O = [[0.04, 'Brilho da foto'], [0.06, 'Cursor, sombra de card'], [0.08, 'Fundo do botão Contato'], [0.13, 'Luz secundária'], [0.18, 'Luz principal, hover de seta'], [0.22, 'Borda em hover'], [0.28, 'Borda do botão Contato'], [0.4, 'Borda forte em hover'], [0.55, 'Anel do pulso'], [0.88, 'Botão de play']];
+  const LADDER_W = [[0.022, 'Linhas da grade'], [0.04, 'Fundo de tag'], [0.05, 'Fundo do selo'], [0.07, 'Borda padrão'], [0.1, 'Trilho do player'], [0.14, 'Borda média'], [0.22, 'Borda do play'], [0.3, 'Borda em hover'], [0.5, 'Ícones do player'], [0.85, 'Ícones fortes']];
+  const ladder = (rows, rgb) => rows.map(([a, u]) => {
+    const val = `rgba(${rgb}, ${a})`;
+    return `<button class="ds-step" type="button" data-copy="${val}"><span class="ds-step-c" style="display:block;background:${val}"></span><span class="ds-step-t"><b>${Math.round(a * 1000) / 10}%</b><span>${esc(u)}</span></span></button>`;
+  }).join('');
+  $('#ladder-o').innerHTML = ladder(LADDER_O, '249, 115, 22');
+  $('#ladder-w').innerHTML = ladder(LADDER_W, '255, 255, 255');
+
+  /* ── Escala tipográfica ── */
+  const TYPE = [
+    { n: 'Display', t: '--fs-display', s: 'Gabriel Pereira', css: 'font-size:var(--fs-display);font-weight:700;line-height:.9;letter-spacing:-0.045em', sp: '52→112px · 700 · −0,045em · 0,9', u: 'Nome no hero' },
+    { n: 'Display leve', t: '--fs-hero-2', s: 'Vamos criar algo juntos?', css: 'font-size:var(--fs-hero-2);font-weight:300;line-height:.96;letter-spacing:-0.045em', sp: '48→88px · 300 · −0,045em · 0,96', u: 'Chamada de contato' },
+    { n: 'Título de projeto', t: '--fs-h1', s: 'FC Dermatologia', css: 'font-size:var(--fs-h1);font-weight:700;line-height:1;letter-spacing:-0.04em', sp: '36→66px · 700 · −0,04em · 1', u: 'Hero das páginas de projeto' },
+    { n: 'Título de seção', t: '--fs-h2', s: 'Trabalhos Selecionados', css: 'font-size:var(--fs-h2);font-weight:300;line-height:1;letter-spacing:-0.035em', sp: '28→44px · 300 · −0,035em · 1', u: 'Abre cada seção' },
+    { n: 'Subtítulo', t: '--fs-h3', s: 'Sobre o projeto', css: 'font-size:22px;font-weight:500;letter-spacing:-0.025em', sp: '22px · 500 · −0,025em', u: 'Títulos de bloco' },
+    { n: 'Destaque', t: '--fs-lead', s: 'Edição de Reels & Shorts', css: 'font-size:18px;font-weight:500;letter-spacing:-0.025em', sp: '18px · 500 · −0,025em', u: 'Nome de serviço' },
+    { n: 'Corpo grande', t: '--fs-lead', s: 'Trabalho com criadores e empresas que querem elevar seu nível audiovisual e ter uma comunicação assertiva com seu público.', css: 'font-size:18px;line-height:1.78;letter-spacing:-0.01em;color:var(--muted-lg)', sp: '18px · 400 · 1,78 · #8a8a8a', u: 'Texto do Sobre' },
+    { n: 'Corpo', t: '--fs-body', s: 'Produção de vídeos educativos e institucionais para fortalecer a presença digital e criar conexão com pacientes.', css: 'font-size:16px;line-height:1.78;letter-spacing:-0.01em;color:var(--muted-lg)', sp: '16px · 400 · 1,78 · #8a8a8a', u: 'Descrição de projeto' },
+    { n: 'Card', t: '--fs-sm', s: 'Gabrielly Lehmkuhl', css: 'font-size:14px;font-weight:500;letter-spacing:-0.01em', sp: '14px · 500 · −0,01em', u: 'Título de card, logo, links sociais' },
+    { n: 'Interface', t: '--fs-ui', s: 'Ver Trabalhos', css: 'font-size:13px;font-weight:600;letter-spacing:-0.01em', sp: '13px · 600 · −0,01em', u: 'Botões, descrição de serviço' },
+    { n: 'Legenda', t: '--fs-xs', s: 'Mentora de Clínicas Médicas & Odontológicas', css: 'font-size:12px;color:var(--muted-lg)', sp: '12px · 400 · #8a8a8a', u: 'Botão de navegação, tags de ferramenta' },
+    { n: 'Rótulo', t: '--fs-label', s: 'Trabalhos · Serviços · Contato', css: 'font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted-lg)', sp: '11px · 600 · 0,08em · caixa-alta', u: 'Navegação, categoria, tags' },
+    { n: 'Micro', t: '--fs-micro', s: 'Gallery · Cliente · Ano', css: 'font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-lg)', sp: '10px · 600 · 0,1em · caixa-alta', u: 'Número de seção, rótulo de dado' },
+  ];
+  $('#typescale').innerHTML = TYPE.map(r => `<div class="ds-type-row"><div style="${r.css}">${esc(r.s)}</div><div class="ds-type-spec"><b>${esc(r.n)}</b><span class="ds-mono">${r.t}</span><span>${r.sp}</span><span>${esc(r.u)}</span></div></div>`).join('');
+
+  /* ── Espaçamento ── */
+  const SPACE = [['--s-1', 4, 'Vão das miniaturas da vitrine'], ['--s-2', 8, 'Ícone + texto, vão de tags'], ['--s-3', 12, 'Vão entre botões'], ['--s-4', 16, 'Vão de galeria, padding interno'], ['--s-5', 20, 'Vão entre vídeos e carrosséis'], ['--s-6', 24, 'Margem lateral no celular'], ['--s-7', 28, 'Vão do grid de projetos'], ['--s-8', 40, 'Margem lateral no desktop'], ['--s-9', 48, 'Antes do botão Ver mais'], ['--s-10', 64, 'Entre colunas de texto e foto'], ['--s-section', 108, 'Respiro vertical de seção']];
+  $('#spacing').innerHTML = SPACE.map(([t, px, u]) => `<div class="ds-space-row"><span class="ds-mono">${t}</span><span>${px}px</span><span class="ds-space-bar"><i style="width:${px}px"></i><span>${esc(u)}</span></span></div>`).join('');
+
+  /* ── Durações ── */
+  const DUR = [[0.2, 'Cor de ícones do player'], [0.3, 'Cor, opacidade, subida de botão'], [0.35, 'Sublinhado de link, sobreposição'], [0.45, 'Subida de miniatura e galeria'], [0.5, 'Subida do card de projeto'], [0.75, 'Zoom da vitrine no hover'], [0.9, 'Entrada ao rolar']];
+  $('#durations').innerHTML = DUR.map(([s, u]) => `<div class="ds-dur"><span class="ds-mono">${String(s).replace('.', ',')}s</span><span><i style="width:${s / 0.9 * 100}%"></i><span>${esc(u)}</span></span></div>`).join('') + '<div class="ds-dur"><span class="ds-mono">32s</span><span><span>Uma volta da faixa corrida (linear, contínua)</span></span></div>';
+
+  /* ── Reproduzir entrada ── */
+  $('#rv-play').addEventListener('click', () => {
+    const cards = $$('#rv [data-reveal]');
+    cards.forEach(c => { c.style.transition = 'none'; c.classList.remove('revealed'); });
+    void $('#rv').offsetHeight;
+    cards.forEach((c, i) => { c.style.transition = ''; setTimeout(() => c.classList.add('revealed'), 120 + i * 80); });
+  });
+
+  /* ── Alternar Ver mais / Ver menos ── */
+  $$('[data-toggle-more]').forEach(b => b.addEventListener('click', () => {
+    const on = b.classList.toggle('is-expanded');
+    b.querySelector('span').textContent = on ? 'Ver menos' : 'Ver mais projetos';
+  }));
+
+  /* ── Carrossel ── */
+  $$('.carousel').forEach(car => {
+    const track = $('.carousel-track', car);
+    const slides = $$('.carousel-slide', car);
+    const dots = $$('.carousel-dot', car);
+    const counter = $('.carousel-counter', car);
+    const n = slides.length;
+    let cur = 0;
+    const go = i => { cur = (i + n) % n; track.scrollTo({ left: cur * track.clientWidth, behavior: 'smooth' }); };
+    const sync = () => {
+      const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      if (i === cur && counter.textContent.startsWith(i + 1 + ' ')) return;
+      cur = i;
+      dots.forEach((d, k) => d.classList.toggle('active', k === i));
+      counter.textContent = `${i + 1} / ${n}`;
+    };
+    let raf = 0;
+    track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+    $('.carousel-btn--prev', car).addEventListener('click', () => go(cur - 1));
+    $('.carousel-btn--next', car).addEventListener('click', () => go(cur + 1));
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+    track.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    });
+  });
+
+  /* ── Player: forma de onda, play e busca ── */
+  const player = $('#player');
+  if (player) {
+    const wave = $('.yt-wave', player);
+    const DUR_S = 30;
+    let seed = 1;
+    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const bars = Array.from({ length: 44 }, (_, i) => {
+      const t = i / 44;
+      const h = 18 + Math.abs(Math.sin(t * 11.3 + 0.4)) * 32 + Math.abs(Math.sin(t * 23.7 + 1.1)) * 22 + rnd() * 14;
+      const b = document.createElement('div');
+      b.className = 'yt-wb';
+      b.style.height = Math.min(96, Math.max(8, h)) + '%';
+      wave.appendChild(b);
+      return b;
+    });
+    const pp = $('.yt-pp', player), done = $('.yt-done', player), head = $('.yt-head', player), curEl = $('.yt-cur', player), t0 = $('.yt-t0', player);
+    const fmt = s => '00:' + String(Math.floor(s)).padStart(2, '0');
+    let p = 0.38, playing = false, last = 0, frame = 0;
+    const draw = () => {
+      const pct = p * 100 + '%';
+      done.style.width = pct; head.style.left = pct;
+      curEl.textContent = t0.textContent = fmt(p * DUR_S);
+      const on = Math.floor(p * bars.length);
+      bars.forEach((b, i) => b.classList.toggle('on', i < on));
+    };
+    const tick = now => {
+      if (!playing) return;
+      p = Math.min(1, p + (now - last) / 1000 / DUR_S);
+      last = now; draw();
+      if (p >= 1) { playing = false; pp.classList.remove('playing'); return; }
+      frame = requestAnimationFrame(tick);
+    };
+    pp.addEventListener('click', () => {
+      playing = !playing;
+      pp.classList.toggle('playing', playing);
+      if (playing) { if (p >= 1) p = 0; last = performance.now(); frame = requestAnimationFrame(tick); }
+      else cancelAnimationFrame(frame);
+    });
+    $('.yt-scrub', player).addEventListener('click', e => {
+      const r = e.currentTarget.getBoundingClientRect();
+      p = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      draw();
+    });
+    draw();
+  }
+
+  /* ── Luz que segue o mouse (demo) ── */
+  const follow = $('#follow');
+  if (follow) {
+    const g = $('.cursor-glow', follow);
+    let raf = 0;
+    follow.addEventListener('pointermove', e => {
+      const r = follow.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => { g.style.transform = `translate3d(${x}px, ${y}px, 0)`; });
+    });
+    const center = () => { g.style.transform = `translate3d(${follow.clientWidth / 2}px, ${follow.clientHeight / 2}px, 0)`; };
+    follow.addEventListener('pointerleave', center);
+    center();
+  }
+
+  /* ── Grade de ícones ── */
+  $('#icons').innerHTML = Object.entries(ICONS).filter(([, i]) => !i.hide).map(([k, i]) => `<button class="ds-icon" type="button" data-icon-copy="${k}">${svg(k, '', true)}<span>${esc(i.n)}</span></button>`).join('');
+  $('#icons').addEventListener('click', e => {
+    const b = e.target.closest('[data-icon-copy]');
+    if (b) copy(svg(b.dataset.iconCopy, '', true), 'SVG ' + ICONS[b.dataset.iconCopy].n);
+  });
+
+  /* ── Relógio BRT ── */
+  const clock = $('#clock');
+  const tickClock = () => {
+    const t = new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour12: false });
+    clock.textContent = 'BRT ' + t;
+  };
+  tickClock();
+  setInterval(tickClock, 1000);
+}
+</script>
+</body>
+</html>
